@@ -1,0 +1,30 @@
+{{- /* A dispatch picture, measured: (dict "src" URL) returns its URL as
+     written, the file it names under static/ (ttvl.co URLs count as local),
+     the file's width and height, and its kind by proportion, which picks
+     its frame on the web:
+       portrait   taller than wide, or square: the text's 640 px
+       landscape  wider than tall, up to 2:1: 880 px
+       wide       wider than 2:1: the 1120 px spread
+     A file that can't be read (an outside URL) measures 0 × 0 and counts as
+     a landscape. Used by layouts/flaneur/_markup/render-image*.html and the
+     flaneur-gallery and clip shortcodes. */ -}}
+{{- $src := .src -}}
+{{- $local := replaceRE `^https?://(www\.)?ttvl\.co(/|$)` "/" $src -}}
+{{- $w := 0 -}}
+{{- $h := 0 -}}
+{{- if and (hasPrefix $local "/") (fileExists (path.Join "static" $local)) -}}
+  {{- with images.Config (path.Join "static" $local) -}}
+    {{- $w = .Width -}}
+    {{- $h = .Height -}}
+  {{- end -}}
+{{- end -}}
+{{- $kind := "landscape" -}}
+{{- if and $w $h -}}
+  {{- $ratio := div (float $w) $h -}}
+  {{- if le $ratio 1.0 -}}
+    {{- $kind = "portrait" -}}
+  {{- else if gt $ratio 2.0 -}}
+    {{- $kind = "wide" -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "src" $src "local" $local "w" $w "h" $h "kind" $kind -}}

@@ -1,0 +1,11 @@
+{{- /* A dispatch photograph on the web. It carries its file's size, so the
+     page doesn't jump while it loads, and its kind, which picks its frame
+     on the text's center line: the text's 640 px for a portrait or square,
+     880 for a landscape, the 1120 spread for a picture wider than 2:1
+     (partials/flaneur/picture.html; sections/_newsletter.scss). The email
+     has its own hook, render-image.email.html. */ -}}
+{{- $p := partial "flaneur/picture.html" (dict "src" .Destination) -}}
+<img class="pic pic--{{ $p.kind }}" src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if $p.w }} width="{{ $p.w }}" height="{{ $p.h }}" style="--ratio: {{ div (float $p.w) $p.h | lang.FormatNumber 4 }}"{{ end }} loading="lazy" decoding="async">
+{{- /**/ -}}

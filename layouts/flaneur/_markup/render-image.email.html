@@ -1,0 +1,11 @@
+{{- /* A dispatch photograph in the email: an absolute URL, exactly the
+     text's 552 px with the height to match, and its styles inline, so
+     Campaign Monitor's importer, Gmail, and Outlook keep the size. The
+     template gives its paragraph the picture's margins
+     (flaneur/single.email.html). */ -}}
+{{- $p := partial "flaneur/picture.html" (dict "src" .Destination) -}}
+{{- $url := .Destination -}}
+{{- if hasPrefix $url "/" }}{{ $url = absURL (strings.TrimPrefix "/" $url) }}{{ end -}}
+<img class="pic" src="{{ $url }}" alt="{{ .PlainText }}" width="552"
+  {{- if $p.w }} height="{{ math.Round (div (mul 552.0 $p.h) $p.w) | int }}"{{ end }} style="display: block; width: 100%; max-width: 552px; height: auto; border: 0; outline: none; text-decoration: none;">
+{{- /**/ -}}

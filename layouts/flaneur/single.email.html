@@ -1,152 +1,200 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ site.Language.Locale }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="x-apple-disable-message-reformatting" />
     <title>The Flâneur {{ .File.BaseFileName }}: {{ .Title }}</title>
     <link rel="apple-touch-icon" sizes="180x180" href="https://ttvl.co/favicon/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="https://ttvl.co/favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="https://ttvl.co/favicon/favicon-16x16.png" />
+    {{- /* The email Campaign Monitor imports: a 600 px message, the text's
+         552 px column inside it, every picture exactly that wide (pairs
+         share it), no captions but a clip's. Tables carry the layout and
+         inline styles the sizes, so Gmail and Outlook keep them; this
+         stylesheet styles the letter's own Markdown and stacks pairs on
+         phones. IBM Plex comes from ttvl.co where the mail app loads web
+         fonts (Apple Mail, iOS Mail), the system sans elsewhere. No
+         JavaScript: anything that would bring a script is removed below.
+         The pictures come from render-image.email.html and the
+         flaneur-gallery and clip shortcodes' .email.html versions.
+         docs/styleguide.md, Page by Page (Dispatch). */}}
     <style>
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: normal;
+        font-weight: 400;
+        src: url("{{ "fonts/plex/IBMPlexSans-Regular.woff2" | absURL }}") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: italic;
+        font-weight: 400;
+        src: url("{{ "fonts/plex/IBMPlexSans-Italic.woff2" | absURL }}") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: normal;
+        font-weight: 500;
+        src: url("{{ "fonts/plex/IBMPlexSans-Medium.woff2" | absURL }}") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Sans";
+        font-style: normal;
+        font-weight: 600;
+        src: url("{{ "fonts/plex/IBMPlexSans-SemiBold.woff2" | absURL }}") format("woff2");
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        font-style: normal;
+        font-weight: 400;
+        src: url("{{ "fonts/plex/IBMPlexMono-Regular.woff2" | absURL }}") format("woff2");
+      }
       body {
-        font-family: -apple-system, BlinkMacSystemFont, 'HelveticaNeue', 'Helvetica Neue', 'Helvetica-Neue', Helvetica, Arial, sans-serif;
-        line-height: 25px;
-        max-width: 600px;
-        margin: 0 auto;
-        padding: 20px;
-        font-size: 16px;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+      table {
+        border-collapse: collapse;
       }
       img {
-        max-width: 100%;
-        height: auto;
-        margin-bottom: 20px;
-        margin-top: 20px;
+        -ms-interpolation-mode: bicubic;
       }
-      a {
-        color: #000;
+      .content {
+        font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 27px;
+        color: #000000;
+      }
+      .content p {
+        margin: 0 0 18px;
+      }
+      .content a {
+        color: #000000;
+        font-weight: 500;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      .content strong {
         font-weight: 600;
       }
-      hr {
-        width: 20%;
-        margin: 2rem 0;
+      .content h2 {
+        margin: 40px 0 8px;
+        font-size: 17px;
+        line-height: 27px;
+        font-weight: 600;
+      }
+      .content h3,
+      .content h4,
+      .content h5 {
+        margin: 24px 0 8px;
+        font-size: 17px;
+        line-height: 27px;
+        font-weight: 400;
+        font-style: italic;
+      }
+      .content hr {
+        width: 96px;
+        height: 0;
+        margin: 32px auto 32px 0;
         border: 0;
-        border-top: 1px solid #efefef;
+        border-top: 1px solid #d9d9d9;
       }
-      h2,
-      h3,
-      h4,
-      h5,
-      h6 {
-        font-size: 16px;
+      .content ul,
+      .content ol {
+        margin: 0 0 18px;
+        padding: 0 0 0 24px;
       }
-      .header {
-        margin-bottom: 40px;
+      .content li {
+        margin: 0 0 6px;
       }
-      .header img {
-        width: 120px;
-        height: auto;
+      .content blockquote {
+        margin: 0 0 18px;
+        padding: 0 0 0 16px;
+        border-left: 1px solid #d9d9d9;
+        color: #555555;
       }
-      .title {
-        margin-bottom: 0.5rem;
-        font-size: 20px;
-        line-height: 25px;
+      .content code,
+      .content pre {
+        font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        font-size: 15px;
       }
-      .subtitle {
-        color: #666;
-        margin-top: 0;
-        margin-bottom: 2rem;
-      }
-      .footer {
-        margin: 5rem 0;
-        font-size: 14px;
-        color: #666;
-      }
-      .footer p {
-        margin: 0;
-        line-height: 21px;
-      }
-      figure {
-        margin: 20px 0;
-      }
-      figure img {
-        display: block;
-        width: 100%;
-        margin: 0;
-      }
-      figcaption {
-        margin-top: 8px;
-        font-size: 14px;
-        line-height: 21px;
-        color: #666;
-      }
-      figcaption a {
-        color: inherit;
-      }
-      .flaneur-gallery {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 16px;
-        margin: 24px 0;
-      }
-      .flaneur-gallery p {
-        margin: 0;
-      }
-      .flaneur-gallery img {
-        width: 100%;
-        height: auto;
-        display: block;
-        margin: 0;
+      .content pre {
+        margin: 0 0 18px;
+        white-space: pre-wrap;
       }
       @media screen and (max-width: 600px) {
-        .flaneur-gallery {
-          grid-template-columns: 1fr;
-          gap: 8px;
+        .pair-cell {
+          display: block !important;
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+        .pair-cell--next {
+          padding-top: 8px !important;
+        }
+        .pair-gap {
+          display: none !important;
+        }
+        .pair img {
+          width: 100% !important;
+          max-width: 100% !important;
         }
       }
     </style>
   </head>
   <body>
-    <div class="header">
-      <p><a href="https://ttvl.co/newsletter/">The Flâneur</a> &sdot; Dispatch {{ .File.BaseFileName }} &sdot; {{ .Date.Format "January 2, 2006" }}</p>
-      <img src="https://ttvl.co/ui/flaneur_logo.png" srcset="https://ttvl.co/ui/flaneur_logo@2x.png 2x, https://ttvl.co/ui/flaneur_logo@3x.png 3x" alt="The Flâneur" />
-    </div>
-
-    <h1 class="title">{{ .Title }}</h1>
-    {{ with .Params.description }}
-    <p class="subtitle">{{ . }}</p>
-    {{ end }}
-    {{- /* Email clients don't play video. A clip becomes the GIF that sits
-         beside its MP4 under the same name (tools/clip-gif.py makes one),
-         linked to the web page; without a GIF, its linked poster frame and a
-         link to watch it there. The feed renderer also removes the clips'
-         browser-only scripts. */ -}}
+    {{- $site := "/" | absURL -}}
+    {{- $webURL := (.OutputFormats.Get "HTML").Permalink -}}
+    {{- $archive := "newsletter/" | absURL -}}
+    {{- $mono := `font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;` -}}
     {{- $content := string (partial "rss-content.html" .) -}}
-    {{- $content = replaceRE `(<img[^>]* src=")/` (printf `${1}%s` ("/" | absURL)) $content -}}
-    {{- /* Mail clients don't show SVG: a drawing in a dispatch needs the PNG
+    {{- /* A mail app has no page to resolve a path against: pictures and
+         links take absolute URLs. */ -}}
+    {{- $content = replaceRE `(<(?:img|source)[^>]* src=")/([^/])` (printf `${1}%s$2` $site) $content -}}
+    {{- $content = replaceRE `(<a[^>]* href=")/([^/])` (printf `${1}%s$2` $site) $content -}}
+    {{- /* A paragraph holding only a picture takes the picture's margins:
+         32 px above, 40 below. */ -}}
+    {{- $content = replaceRE `<p>(\s*(?:<a [^>]*>\s*)?<img class="pic")` `<p style="margin: 32px 0 40px;">$1` $content -}}
+    {{- /* Mail apps don't show SVG: a drawing in a dispatch needs the PNG
          beside it (tools/drawing-png.py --width 600; docs/figures.md). */ -}}
     {{- range findRE `<img src="[^"]+\.svg"` $content }}{{ warnf "%s: a drawing has no PNG for the email (%s); run tools/drawing-png.py --width 600" $.File.Path . }}{{ end -}}
-    {{- $webURL := (.OutputFormats.Get "HTML").Permalink -}}
-    {{- range findRE `<video\s[^>]*></video>` $content -}}
-      {{- $alt := "Studio visualization" -}}
-      {{- if in . ` aria-label="` -}}
-        {{- $alt = replaceRE `.*\saria-label="([^"]*)".*` "$1" . -}}
-      {{- end -}}
-      {{- $gif := replaceRE `.*\ssrc="(?:https://ttvl\.co)?/([^"]*)\.mp4".*` "$1.gif" . -}}
-      {{- $replacement := printf `<p><a href="%s">Watch the clip on the website →</a></p>` $webURL -}}
-      {{- if and (strings.HasSuffix $gif ".gif") (fileExists (path.Join "static" $gif)) -}}
-        {{- $replacement = printf `<a href="%s"><img src="%s" alt="%s" /></a>` $webURL ($gif | absURL) $alt -}}
-      {{- else if in . ` poster="` -}}
-        {{- $poster := replaceRE `.*\sposter="([^"]*)".*` "$1" . -}}
-        {{- $replacement = printf `<a href="%s"><img src="%s" alt="%s" /></a>%s` $webURL ($poster | absURL) $alt $replacement -}}
-      {{- end -}}
-      {{- $content = replace $content . $replacement -}}
-    {{- end -}}
-    {{ $content | safeHTML }}
-
-    <div class="footer">
-      <p>You're getting this email because you signed up for <a href="https://ttvl.co/newsletter/">The Flâneur</a> by <a href="https://ttvl.co/">Toto Tvalavadze</a>.</p>
-      <p>A newsletter about my work, photography, books, making, and walking.</p>
-      <p>You can always: <unsubscribe>Unsubscribe instantly.</unsubscribe></p>
-    </div>
+    {{- /* Zero JavaScript: Campaign Monitor's importer takes none, and mail
+         apps run none. Anything that slipped through is removed, and the
+         build says so. */ -}}
+    {{- range findRE `(?is)<script\b.*?</script>|<(?:video|audio|iframe|object|embed|form)\b[^>]*>|\son[a-z]+\s*=|javascript:` $content }}{{ warnf "%s: the email had %q; removed it, check the dispatch" $.File.Path (substr . 0 60) }}{{ end -}}
+    {{- $content = replaceRE `(?is)<script\b.*?</script>` "" $content -}}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; background: #ffffff;">
+      <tr>
+        <td align="center" style="padding: 0;">
+          <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+          <table role="presentation" class="wrapper" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 600px;">
+            <tr>
+              <td class="content" style="padding: 32px 24px 48px; text-align: left; font-family: &quot;IBM Plex Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 27px; color: #000000;">
+                <p style="margin: 0 0 32px; text-align: center;"><a href="{{ $archive }}"><img src="{{ "ui/flaneur_logo@3x.png" | absURL }}" width="96" height="96" alt="The Flâneur" style="display: block; width: 96px; height: 96px; margin: 0 auto; border: 0;" /></a></p>
+                <p style="margin: 0 0 8px; font-size: 14px; line-height: 20px; color: #6e6e6e;"><span style="{{ $mono | safeCSS }}">{{ .Date.Format "2006-01-02" }}</span> · <span style="{{ $mono | safeCSS }}">{{ .File.BaseFileName }}</span><span style="padding-left: 12px;"><a href="{{ $archive }}" style="color: #6e6e6e; font-weight: 400; text-decoration: none;">The Flâneur</a> · Dispatch</span></p>
+                <h1 style="margin: 0 0 {{ if .Params.description }}8px{{ else }}32px{{ end }}; font-size: 26px; line-height: 34px; font-weight: 400;">{{ .Title }}</h1>
+                {{- with .Params.description }}
+                <p style="margin: 0 0 32px; color: #555555;">{{ . }}</p>
+                {{- end }}
+                {{ $content | safeHTML }}
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; margin-top: 56px; border-top: 1px solid #f2f2f2;">
+                  <tr>
+                    <td style="padding-top: 16px; font-size: 14px; line-height: 20px; color: #6e6e6e;">
+                      <p style="margin: 0 0 4px; font-size: 14px; line-height: 20px; color: #6e6e6e;">You’re getting this email because you signed up for The Flâneur by Toto Tvalavadze. A newsletter about my work, photography, books, making, and walking.</p>
+                      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #6e6e6e;"><a href="{{ $webURL }}" style="color: #6e6e6e; font-weight: 400;">Read it on my website</a> · <a href="{{ $archive }}" style="color: #6e6e6e; font-weight: 400;">Archive</a> · <unsubscribe style="color: #6e6e6e; font-weight: 400;">Unsubscribe</unsubscribe></p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <!--[if mso]></td></tr></table><![endif]-->
+        </td>
+      </tr>
+    </table>
   </body>
 </html>

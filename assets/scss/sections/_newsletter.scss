@@ -201,33 +201,163 @@ $film-hole: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
   }
 }
 
-// The letter: photographs go unframed, Markdown images included.
-.dispatch .prose p > img:only-child {
-  border: 0;
-  border-radius: 0;
-}
+// The letter's photographs: three widths on one center line. The text
+// keeps its 640 px column, the page's center line when the rail is beside
+// it (400–1040 on a 1440 px window). Every picture is centered on that
+// line, in one of three frames, each 120 px wider on both sides than the
+// last:
+//   640, the text: a portrait or square
+//   880: a landscape (and a clip)
+//   1120, the spread: a gallery's pairs, and a picture wider than 2:1
+// The render hook and the gallery shortcode name each picture's kind from
+// its file (layouts/flaneur/_markup/render-image.html,
+// partials/flaneur/picture.html). A picture is never taller than the
+// window; one the window narrows stays centered. Photographs go unframed
+// and rest at --tile-dim in dark mode. Phones: everything at the text's
+// width, a pair stacked. The email is the text's width throughout
+// (flaneur/single.email.html).
+$dispatch-step: 120px; // a frame past the text on each side
+$dispatch-half-measure: $max-width-measure * 0.5; // the text's center line, from its left edge
+$dispatch-landscape: $max-width-measure + 2 * $dispatch-step; // 880
+$dispatch-spread: $max-width-measure + 2 * ($rail-width + $rail-gap); // 1120
+$dispatch-picture-max-height: 86svh;
 
-// Galleries: two columns at the bleed width, unframed photographs.
-.flaneur-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-3;
-  max-width: $max-width-bleed;
-  margin: $rhythm-figure-above 0 $rhythm-figure-below;
-
-  align-items: start;
-
-  // Each photograph keeps its own proportions; nothing is cropped.
-  img {
+.dispatch .prose {
+  // The frame's width, or less where the window is too short for the
+  // picture: its width is then the window's height times its proportions
+  // (--ratio, from the render hook), so its box is right before the file
+  // arrives.
+  img.pic {
     display: block;
-    width: 100%;
+    width: unquote("min(100%, calc(#{$dispatch-picture-max-height} * var(--ratio, 1.5)))");
+    max-width: 100%;
     height: auto;
+    max-height: $dispatch-picture-max-height;
+    margin: 0 auto;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    object-fit: contain;
+    filter: brightness(var(--tile-dim));
   }
 
-  // markdownify keeps a wrapper when the gallery holds more than one
-  // paragraph; let its images join the grid.
-  p {
-    display: contents;
+  // A single picture: a paragraph that holds only it, or only a link
+  // around it. The text's width unless a wider frame claims it below.
+  p:has(> img.pic:only-child),
+  p:has(> a:only-child > img.pic:only-child) {
+    max-width: $max-width-measure;
+    margin: $space-7 0;
+  }
+
+  // A landscape, a wide picture, and a clip take the whole column wherever
+  // the frames below don't place them (the rail stacked).
+  p:has(> img.pic--landscape:only-child),
+  p:has(> a:only-child > img.pic--landscape:only-child),
+  p:has(> img.pic--wide:only-child),
+  p:has(> a:only-child > img.pic--wide:only-child) {
+    max-width: none;
+  }
+
+  p > a:only-child:has(> img.pic) {
+    display: block;
+  }
+
+  // A gallery: rows of two on the spread, each row one height and
+  // exactly the spread's width (flex-grow is each picture's width over its
+  // height, --ratio).
+  .flaneur-gallery {
+    display: grid;
+    row-gap: $space-4;
+    margin: $space-7 0;
+  }
+
+  // A row no taller than the window: its pictures' summed proportions
+  // (--row-ratio) times the window's height, plus the gap.
+  .flaneur-gallery__row {
+    display: flex;
+    align-items: flex-end;
+    column-gap: $space-4;
+    width: unquote("min(100%, calc(#{$dispatch-picture-max-height} * var(--row-ratio, 3) + #{$space-4}))");
+    margin: 0 auto;
+
+    > img.pic {
+      flex: var(--ratio, 1) 1 0;
+      width: 0;
+      min-width: 0;
+      max-height: none;
+      margin: 0;
+    }
+
+    // A row of one (an odd picture out) stands like a single.
+    > img.pic:only-child {
+      flex: none;
+      width: unquote("min(100%, calc(#{$dispatch-picture-max-height} * var(--ratio, 1.5)))");
+      max-height: $dispatch-picture-max-height;
+      margin: 0 auto;
+    }
+  }
+
+  // Media straight under a heading keeps the heading's 8 px.
+  :is(h2, h3, h4, h5)
+    + :is(p:has(> img.pic:only-child), p:has(> a:only-child > img.pic:only-child), .flaneur-gallery, .clip) {
+    margin-top: $rhythm-heading-below;
+  }
+
+  // A clip is a landscape picture that moves.
+  .clip {
+    max-width: none;
+    margin: $space-7 0;
+  }
+
+  // The wider frames stay centered on the text at every width: where the
+  // column leaves less than a frame's overhang on the right (windows under
+  // 1200 px), a frame narrows equally on both sides. 100% is the column.
+  @include rail-wide {
+    // 880: a landscape, 120 px past the text on each side
+    p:has(> img.pic--landscape:only-child),
+    p:has(> a:only-child > img.pic--landscape:only-child),
+    .clip {
+      width: unquote("min(#{$dispatch-landscape}, calc(2 * (100% - #{$dispatch-half-measure})))");
+      max-width: none;
+      margin-left: unquote("max(#{-$dispatch-step}, calc(#{$max-width-measure} - 100%))");
+    }
+
+    .clip figcaption {
+      max-width: $max-width-measure + $dispatch-step;
+      padding-left: unquote("calc((100% - #{$max-width-measure}) / 2)"); // back to the text's edge
+    }
+
+    // 1120: the spread, the rail and the column together
+    p:has(> img.pic--wide:only-child),
+    p:has(> a:only-child > img.pic--wide:only-child),
+    .flaneur-gallery {
+      width: unquote("min(#{$dispatch-spread}, calc(2 * (100% - #{$dispatch-half-measure})))");
+      max-width: none;
+      margin-left: unquote("max(#{-($rail-width + $rail-gap)}, calc(#{$max-width-measure} - 100%))");
+    }
+  }
+
+  // Phones: a pair's pictures one after the other, at the text's width.
+  @include narrow {
+    .flaneur-gallery {
+      row-gap: $space-2;
+    }
+
+    .flaneur-gallery__row {
+      display: block;
+      width: auto;
+      margin: 0; // auto margins would shrink a grid item to its content
+
+      > img.pic {
+        width: unquote("min(100%, calc(#{$dispatch-picture-max-height} * var(--ratio, 1.5)))");
+        max-height: $dispatch-picture-max-height;
+        margin: 0 auto;
+      }
+
+      > img.pic + img.pic {
+        margin-top: $space-2;
+      }
+    }
   }
 }
 

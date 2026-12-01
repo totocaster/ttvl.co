@@ -1,0 +1,39 @@
+{{- /* A dispatch's pairs in the email: each two pictures are one table
+     row on the text's 552 px, sharing one height and filling the row
+     exactly (a 12 px gap between them). Widths and heights are attributes
+     and inline styles, so Campaign Monitor's importer, Gmail, and Outlook
+     keep them; on phones the template's media query stacks the cells.
+     The web version is flaneur-gallery.html. */ -}}
+{{- $pics := slice -}}
+{{- range findRESubmatch `!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"([^"]*)")?\s*\)` .Inner -}}
+  {{- $p := partial "flaneur/picture.html" (dict "src" (index . 2)) -}}
+  {{- $alt := index . 1 | markdownify | plainify | htmlUnescape -}}
+  {{- $url := $p.src -}}
+  {{- if hasPrefix $url "/" }}{{ $url = absURL (strings.TrimPrefix "/" $url) }}{{ end -}}
+  {{- $ratio := 1.5 -}}
+  {{- if $p.h }}{{ $ratio = div (float $p.w) $p.h }}{{ end -}}
+  {{- $pics = $pics | append (dict "url" $url "alt" $alt "ratio" $ratio) -}}
+{{- end -}}
+{{- range $start := seq 0 2 (sub (len $pics) 1) -}}
+  {{- $row := first 2 (after $start $pics) -}}
+  {{- $sum := 0.0 -}}
+  {{- range $row }}{{ $sum = add $sum .ratio }}{{ end -}}
+  {{- $room := cond (eq (len $row) 2) 540.0 552.0 -}}
+  {{- /* One height for the row; the second picture takes what the first
+       leaves, so the row is exactly 552 px. */ -}}
+  {{- $height := math.Round (div $room $sum) | int -}}
+  {{- $first := math.Round (mul (index $row 0).ratio (div $room $sum)) | int }}
+<table role="presentation" class="pair" width="552" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 552px; margin: 32px 0 40px; border-collapse: collapse;">
+  <tr>
+    {{- range $i, $pic := $row -}}
+      {{- $w := cond (eq $i 0) $first (sub (int $room) $first) -}}
+      {{- if gt $i 0 }}
+    <td class="pair-gap" width="12" style="width: 12px; font-size: 0; line-height: 0;">&nbsp;</td>
+      {{- end }}
+    <td class="pair-cell{{ if gt $i 0 }} pair-cell--next{{ end }}" width="{{ $w }}" valign="bottom" style="width: {{ $w }}px; vertical-align: bottom;">
+      <img class="pic" src="{{ $pic.url }}" alt="{{ $pic.alt }}" width="{{ $w }}" height="{{ $height }}" style="display: block; width: 100%; max-width: {{ $w }}px; height: auto; border: 0; outline: none; text-decoration: none;">
+    </td>
+    {{- end }}
+  </tr>
+</table>
+{{- end -}}

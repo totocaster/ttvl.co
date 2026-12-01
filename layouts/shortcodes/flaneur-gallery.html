@@ -1,5 +1,35 @@
-{{- /* Photographs in a dispatch, two columns. The email output styles the
-     same class inline (flaneur/single.email.html). */ -}}
+{{- /* Photographs in a dispatch, set as pairs on the 1120 px spread:
+     {{< flaneur-gallery >}}
+     ![Alt text](/flaneur/018_opening.jpeg)
+     ![Alt text](/flaneur/018_group.jpeg)
+     {{< /flaneur-gallery >}}
+     Every two pictures make a row. The two share one height and fill the
+     row exactly, each as wide as its proportions ask (--ratio, width over
+     height), so a portrait beside a landscape still meets it at the foot.
+     A row is never taller than the window: --row-ratio, the sum of its
+     pictures' ratios, narrows it and keeps it centered. On phones a row's
+     pictures stack. sections/_newsletter.scss; the email has its own
+     version, flaneur-gallery.email.html. */ -}}
+{{- $pics := slice -}}
+{{- range findRESubmatch `!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"([^"]*)")?\s*\)` .Inner -}}
+  {{- $p := partial "flaneur/picture.html" (dict "src" (index . 2)) -}}
+  {{- $alt := index . 1 | markdownify | plainify | htmlUnescape -}}
+  {{- $pics = $pics | append (merge $p (dict "alt" $alt)) -}}
+{{- end -}}
+{{- if not $pics -}}
+<div class="flaneur-gallery">{{ .Inner | markdownify }}</div>
+{{- else -}}
 <div class="flaneur-gallery">
-  {{ .Inner | markdownify }}
+  {{- range $start := seq 0 2 (sub (len $pics) 1) }}
+  {{- $row := first 2 (after $start $pics) -}}
+  {{- $sum := 0.0 -}}
+  {{- range $row }}{{ $sum = add $sum (cond (gt .h 0) (div (float .w) (.h | default 1)) 1.5) }}{{ end }}
+  <div class="flaneur-gallery__row" style="--row-ratio: {{ $sum | lang.FormatNumber 4 }}">
+    {{- range $row }}
+    <img class="pic" src="{{ .src | safeURL }}" alt="{{ .alt }}"
+      {{- if .w }} width="{{ .w }}" height="{{ .h }}" style="--ratio: {{ div (float .w) .h | lang.FormatNumber 4 }}"{{ end }} loading="lazy" decoding="async">
+    {{- end }}
+  </div>
+  {{- end }}
 </div>
+{{- end -}}
