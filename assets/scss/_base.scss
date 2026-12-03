@@ -98,6 +98,13 @@ mark {
   color: inherit;
 }
 
+// Formulas and exponents (CO₂, NOₓ, m²) ride inside the line without
+// opening it past the 28 px rhythm.
+sub,
+sup {
+  line-height: 0;
+}
+
 // Inline code: Mono 16, no background.
 code {
   font-family: $font-family-mono;

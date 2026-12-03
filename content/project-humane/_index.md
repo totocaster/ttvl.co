@@ -11,4 +11,6 @@ Project Humane is an umbrella term for my tools for thought and made-for-hands e
 
 {{< page-list title="Analog Tools" pages="notebook-system, project-humane/edc-keychain" >}}
 
+{{< page-list title="Studio Hardware" pages="project-humane/air-quality-monitor" >}}
+
 {{< page-list title="Digital Tools" pages="obsidian/arrowhead, obsidian/bases-kanban-view, project-humane/copy-editor, obsidian/metrics, project-humane/patchcord, project-humane/refmode, obsidian/stamp, project-humane/things-cli, project-humane/tp7, obsidian/triage, obsidian/vault-tasks, project-humane/whoopy, project-humane/withingy" >}}

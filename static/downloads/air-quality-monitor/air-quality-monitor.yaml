@@ -1,0 +1,68 @@
+# Air Quality Monitor: a Sensirion SEN66 on an Adafruit ESP32 Feather V2.
+# https://ttvl.co/project-humane/air-quality-monitor/
+#
+# Wiring: SEN66 VDD to the Feather's 3V hole, GND to GND, SDA to SDA (GPIO22),
+# and SCL to SCL (GPIO20), with a 10 kΩ pull-up from each of SDA and SCL to 3V.
+# The ESP32's internal pull-ups are off below, so those two are the only ones.
+#
+# Put wifi_ssid, wifi_password, and api_noise_key in a secrets.yaml beside
+# this file. ESP-IDF won't build in a path with spaces.
+esphome:
+  name: air-quality-monitor
+  friendly_name: Air Quality Monitor
+esp32:
+  board: adafruit_feather_esp32_v2
+  framework:
+    type: esp-idf
+logger:
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+api:
+  encryption:
+    key: !secret api_noise_key
+ota:
+  - platform: esphome
+    encryption: {}
+i2c:
+  sda: GPIO22
+  scl: GPIO20
+  sda_pullup_enabled: false
+  scl_pullup_enabled: false
+  frequency: 100kHz
+  scan: false
+sensor:
+  - platform: sen6x
+    type: SEN66
+    address: 0x6B
+    startup_delay: 60s
+    update_interval: 60s
+    co2:
+      name: CO2
+    nox_index:
+      name: NOx index
+    voc_index:
+      name: VOC index
+    pm_1_0:
+      name: PM1
+    pm_4_0:
+      name: PM4
+    pm_10_0:
+      name: PM10
+    temperature:
+      name: Temperature
+    humidity:
+      name: Humidity
+    pm_2_5:
+      name: PM2.5
+  - platform: uptime
+    name: Uptime
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s
+debug:
+  update_interval: never
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: Reset reason

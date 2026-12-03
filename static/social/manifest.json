@@ -266,6 +266,11 @@
       "file": "social/project-humane.png",
       "style": "hub"
     },
+    "social/project-humane/air-quality-monitor": {
+      "hash": "103e533cbda88b19",
+      "file": "social/project-humane/air-quality-monitor.jpg",
+      "style": "project"
+    },
     "social/project-humane/copy-editor": {
       "hash": "517c99e6542b21ba",
       "file": "social/project-humane/copy-editor.jpg",
