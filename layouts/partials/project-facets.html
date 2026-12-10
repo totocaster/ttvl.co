@@ -1,9 +1,10 @@
 {{- /* The Projects hub's facets: Show (all, projects, concepts; only when
      there are concepts), Hub, and You can take, each a list of buttons
-     with the count each would show. Rendered twice by
-     layouts/projects/list.html: "variant" "rail" beside the cards on wide
-     screens, "sheet" inside the phone sheet, where each row carries a
-     radio mark. assets/js/project-facets.js keeps both in step.
+     with the count each would show, and under the hubs a door to the one
+     chosen. Rendered twice by layouts/projects/list.html: "variant" "rail"
+     beside the cards on wide screens, drawn like the contents rail, and
+     "sheet" inside the phone sheet, where each row carries a radio mark.
+     assets/js/project-facets.js keeps both in step.
      Pass a dict: "variant", "hubs" (dicts: slug, label, title, url),
      "counts" (dict: show, hub, take, each a dict of value → count, "" for
      everything), and "concepts" (whether any concept is listed). */ -}}
@@ -33,10 +34,12 @@
     <p class="facet-name" id="{{ $id }}">{{ .name }}</p>
     <ul>
       {{- range .options }}
-      <li><button type="button" data-facet="{{ $key }}" data-value="{{ .value }}" data-label="{{ .label }}" aria-pressed="{{ cond (eq .value "") "true" "false" }}">{{ if eq $v "sheet" }}<span class="facet-mark" aria-hidden="true"></span>{{ end }}<span class="facet-label">{{ .label }}</span> <span class="n">{{ index (index $counts $key) .value | default 0 }}</span></button>
-        {{- $value := .value }}{{ with .door }}<a class="facets-door" href="{{ . }}" data-door="{{ $value }}" hidden>Open the hub →</a>{{ end }}</li>
+      <li><button type="button" data-facet="{{ $key }}" data-value="{{ .value }}" data-label="{{ .label }}" aria-pressed="{{ cond (eq .value "") "true" "false" }}">{{ if eq $v "sheet" }}<span class="facet-mark" aria-hidden="true"></span>{{ end }}<span class="facet-label">{{ .label }}</span> <span class="n">{{ index (index $counts $key) .value | default 0 }}</span></button></li>
       {{- end }}
     </ul>
+    {{- range .options }}{{ $value := .value }}{{ with .door }}
+    <a class="door facets-door" href="{{ . }}" data-door="{{ $value }}" hidden>Open the hub<span class="door-arrow" aria-hidden="true">→</span></a>
+    {{- end }}{{ end }}
   </div>
   {{- end }}
   {{- if eq $v "rail" }}
