@@ -251,7 +251,7 @@ Every note, project page, article, hub with a `filter_dek`, research stream, and
 ## Site versioning and deployment
 
 - The footer format is `vMAJOR.MINOR.UPDATE`.
-- The configured site era is currently `v8.0` under `[params.version]` in `hugo.toml` (v8 is Panel; v7 was the Helvetica era).
+- The configured site era is currently `v8.1` under `[params.version]` in `hugo.toml` (v8 is Panel; v7 was the Helvetica era).
 - `MAJOR` identifies the site era. Change `MINOR` only for a visible site-structure or publishing-system revision, not for routine content.
 - `UPDATE` is the repository commit count supplied through `HUGO_SITE_UPDATE` by `tools/build-production.sh`.
 - `params.version.update` is only a fallback for direct local Hugo invocations and can lag behind Git history.

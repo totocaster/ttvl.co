@@ -24,7 +24,7 @@ disableKinds = ["taxonomy", "term"]
 
 [params.version]
   major = 8
-  minor = 0
+  minor = 1
   update = 350
 
 [params.subscription]
