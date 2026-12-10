@@ -34,3 +34,6 @@ node_modules/
 
 # Private sheets, frames, and upload manifest for the Instagram Stories trace
 /.local/stories/
+
+# Local copies of the large files moved to the Space (tools/spaces.py)
+/.local/spaces/

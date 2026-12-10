@@ -7,7 +7,9 @@
 // 240 px. On phones a card lies down: the tile at left, 128 px wide, the
 // label, title, and dek beside it, one card per row (research cards keep
 // their plates whole and stand as they do on wider screens). In dark mode
-// the tile rests at --tile-dim and lights fully under the hand.
+// the tile rests at --tile-dim and lights fully under the hand. A
+// concept's tile is its blueprint, in color at rest on a --blueprint frame
+// and shadow, and turns ink under the hand like every card.
 // Rendered by layouts/partials/card.html. docs/styleguide.md, Cards.
 
 .projects-grid,
@@ -83,6 +85,41 @@
     transform: translate($shadow-quiet, $shadow-quiet);
     box-shadow: none;
   }
+}
+
+// A blueprint's light and dark files share one tile.
+.tile picture {
+  display: block;
+  height: 100%;
+}
+
+// A concept: the blueprint keeps its color at rest, framed and shadowed in
+// the color of its lines, so concepts read at a glance among gray posters.
+// Under the hand it turns ink like every card.
+.card.is-concept {
+  .tile {
+    border-color: var(--blueprint);
+    box-shadow: $shadow-quiet $shadow-quiet 0 var(--blueprint);
+
+    img {
+      filter: none;
+    }
+  }
+
+  &:hover .tile,
+  &:focus-within .tile {
+    border-color: var(--ink);
+    box-shadow: $shadow-quiet $shadow-quiet 0 var(--ink);
+  }
+
+  &:active .tile {
+    box-shadow: none;
+  }
+}
+
+// "Concept" stands in ink where a project's date would be.
+.card-concept {
+  color: var(--ink);
 }
 
 .card-label {

@@ -21,6 +21,7 @@
   "log" (slice "month" "months")
   "traces" (slice "trace" "traces")
   "projects" (slice "project" "projects")
+  "concepts" (slice "concept" "concepts")
   "newsletter" (slice "dispatch" "dispatches")
   "leaves" (slice "leaf" "leaves")
   "research" (slice "entry" "entries")
@@ -110,8 +111,11 @@
   {{- $one = slice (partial "count.html" (dict "n" (len $files) "one" "leaf" "many" "leaves")) -}}
   {{- with last 1 (sort $files) }}{{ $updated = substr (index . 0) 0 10 }}{{ end -}}
 
-{{- else if eq $p.Section "projects" -}}
-  {{- $listed = where site.Pages "Params.project" "!=" nil -}}
+{{- else if eq $p.Path "/projects" -}}
+  {{- /* Projects and the concepts listed among them. */ -}}
+  {{- $concepts := where (where site.RegularPages "Section" "concepts") "Params.concept" "!=" nil -}}
+  {{- $listed = union (where site.Pages "Params.project" "!=" nil) $concepts -}}
+  {{- with $concepts }}{{ $nouns = merge $nouns (dict "projects" (slice "project" "projects and concepts")) }}{{ end -}}
 
 {{- else if eq $p.Section "newsletter" -}}
   {{- $listed = where (where site.Pages "Section" "flaneur") "Kind" "page" -}}
@@ -160,8 +164,10 @@
   {{- $pages := uniq . -}}
   {{- $noun := index $nouns $p.Section | default (slice "page" "pages") -}}
   {{- $one = slice (partial "count.html" (dict "n" (len $pages) "one" (index $noun 0) "many" (index $noun 1) "live" (in (slice "notes" "projects") $p.Section))) | append $also -}}
-  {{- with first 1 (sort $pages "Date" "desc") -}}
-    {{- $newest := index . 0 -}}
+  {{- if eq $p.Path "/concepts" -}}
+    {{- $updated = $p.Lastmod.Format "2006-01-02" -}}
+  {{- else -}}
+    {{- $newest := index (sort $pages "Date" "desc") 0 -}}
     {{- if not $newest.Date.IsZero }}{{ $updated = $newest.Date.Format "2006-01-02" }}{{ end -}}
   {{- end -}}
 {{- end -}}

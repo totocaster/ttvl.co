@@ -1,13 +1,10 @@
-// Category filtering for the Notes hub (chips) and the Projects hub
-// (switches). A control is any [data-filter-control] or chip in
+// Category filtering for the Notes hub's chips. A control is a chip in
 // .category-filter with a data-category; items with data-category inside
 // [data-filter-group] blocks are shown or hidden, an emptied block is hidden,
-// and the head rail's live count follows. Pressing a pressed switch releases
-// the filter. The state lives in ?category=.
+// and the head rail's live count follows. The state lives in ?category=.
+// (The Projects hub has its own facets, assets/js/project-facets.js.)
 (() => {
-  const controls = Array.from(
-    document.querySelectorAll("[data-filter-control][data-category], .category-filter [data-category]")
-  );
+  const controls = Array.from(document.querySelectorAll(".category-filter [data-category]"));
   if (!controls.length) return;
 
   const groups = Array.from(document.querySelectorAll("[data-filter-group]"));
@@ -19,12 +16,7 @@
     document.documentElement.toggleAttribute("data-filtered", activeSlug !== "all");
 
     controls.forEach((control) => {
-      const on = control.dataset.category === activeSlug;
-      if (control.tagName === "BUTTON") {
-        control.setAttribute("aria-pressed", on ? "true" : "false");
-      } else {
-        control.classList.toggle("is-active", on);
-      }
+      control.classList.toggle("is-active", control.dataset.category === activeSlug);
     });
 
     let total = 0;
@@ -42,7 +34,7 @@
       total += visibleCount;
     });
 
-    // The page head's count follows the filter ("12 projects").
+    // The page head's count follows the filter ("12 notes").
     document.querySelectorAll(".count[data-singular]").forEach((count) => {
       const noun = total === 1 ? count.dataset.singular : count.dataset.plural;
       count.innerHTML = `<span class="n">${total}</span> ${noun}`;
@@ -66,10 +58,7 @@
   controls.forEach((control) => {
     control.addEventListener("click", (event) => {
       event.preventDefault();
-      let slug = control.dataset.category;
-      // A pressed switch releases to everything.
-      if (control.tagName === "BUTTON" && control.getAttribute("aria-pressed") === "true") slug = "all";
-      setFilter(slug);
+      setFilter(control.dataset.category);
     });
   });
 })();

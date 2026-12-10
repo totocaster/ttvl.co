@@ -3,4 +3,4 @@ title: "Projects"
 filter_dek: "Documentation of most of my projects from the past few years."
 ---
 
-Below is documentation of most of my projects I've done in past few years. Some categories have started to naturally emerge.
+Here are most of the things I’ve made over the past few years.

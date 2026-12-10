@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="335" height="596" viewBox="0 0 335 596" fill="none">
+  <text x="0" y="16" fill="#000000" font-size="16" font-family="IBM Plex Sans" text-anchor="start" font-weight="500">From above</text>
+  <g transform="translate(167.5 169)">
+    <circle cx="0" cy="0" r="136.4" fill="#FFFFFF" stroke="#000000" />
+    <circle cx="0" cy="0" r="62.3" fill="#000000" stroke="none" />
+    <circle cx="0" cy="0" r="61.2" fill="#F7F7F7" stroke="#000000" />
+    <text x="0" y="5" fill="#000000" font-size="16" font-family="IBM Plex Sans" text-anchor="middle" font-weight="500">Talk</text>
+    <defs>
+      <g id="quarter" fill="#000000">
+        <circle cx="8.06" cy="78.74" r="3.1" />
+        <circle cx="8.06" cy="90.52" r="3.1" />
+        <circle cx="8.06" cy="103.23" r="3.1" />
+        <circle cx="8.06" cy="115.32" r="3.1" />
+        <circle cx="18.91" cy="78.74" r="3.1" />
+        <circle cx="18.91" cy="90.52" r="3.1" />
+        <circle cx="18.91" cy="103.23" r="3.1" />
+        <circle cx="18.91" cy="115.32" r="3.1" />
+        <circle cx="29.61" cy="78.74" r="3.1" />
+        <circle cx="29.61" cy="90.52" r="3.1" />
+        <circle cx="29.61" cy="103.23" r="3.1" />
+        <circle cx="29.61" cy="115.32" r="3.1" />
+        <circle cx="39.68" cy="68.2" r="3.1" />
+        <circle cx="39.68" cy="78.74" r="3.1" />
+        <circle cx="39.68" cy="90.52" r="3.1" />
+        <circle cx="39.68" cy="103.23" r="3.1" />
+        <circle cx="57.2" cy="57.2" r="3.1" />
+        <circle cx="57.2" cy="68.2" r="3.1" />
+        <circle cx="57.2" cy="78.74" r="3.1" />
+        <circle cx="57.2" cy="90.52" r="3.1" />
+        <circle cx="57.2" cy="103.23" r="3.1" />
+        <circle cx="68.2" cy="39.68" r="3.1" />
+        <circle cx="68.2" cy="57.2" r="3.1" />
+        <circle cx="68.2" cy="68.2" r="3.1" />
+        <circle cx="68.2" cy="78.74" r="3.1" />
+        <circle cx="68.2" cy="90.52" r="3.1" />
+        <circle cx="78.74" cy="8.06" r="3.1" />
+        <circle cx="78.74" cy="18.91" r="3.1" />
+        <circle cx="78.74" cy="29.61" r="3.1" />
+        <circle cx="78.74" cy="39.68" r="3.1" />
+        <circle cx="78.74" cy="57.2" r="3.1" />
+        <circle cx="78.74" cy="68.2" r="3.1" />
+        <circle cx="78.74" cy="78.74" r="3.1" />
+        <circle cx="78.74" cy="90.52" r="3.1" />
+        <circle cx="90.52" cy="8.06" r="3.1" />
+        <circle cx="90.52" cy="18.91" r="3.1" />
+        <circle cx="90.52" cy="29.61" r="3.1" />
+        <circle cx="90.52" cy="39.68" r="3.1" />
+        <circle cx="90.52" cy="57.2" r="3.1" />
+        <circle cx="90.52" cy="68.2" r="3.1" />
+        <circle cx="90.52" cy="78.74" r="3.1" />
+        <circle cx="103.23" cy="8.06" r="3.1" />
+        <circle cx="103.23" cy="18.91" r="3.1" />
+        <circle cx="103.23" cy="29.61" r="3.1" />
+        <circle cx="103.23" cy="39.68" r="3.1" />
+        <circle cx="103.23" cy="57.2" r="3.1" />
+        <circle cx="115.32" cy="8.06" r="3.1" />
+        <circle cx="115.32" cy="18.91" r="3.1" />
+        <circle cx="115.32" cy="29.61" r="3.1" />
+      </g>
+    </defs>
+    <use href="#quarter" transform="rotate(0)" />
+    <use href="#quarter" transform="rotate(90)" />
+    <use href="#quarter" transform="rotate(180)" />
+    <use href="#quarter" transform="rotate(270)" />
+    <g data-optional="">
+      <circle cx="-68.2" cy="-68.2" r="9.3" fill="#FFEB3B" stroke="#000000" stroke-width="2" />
+      <circle cx="-68.2" cy="-68.2" r="3.1" fill="#000000" stroke="none" />
+      <circle cx="-68.2" cy="68.2" r="9.3" fill="#FFEB3B" stroke="#000000" stroke-width="2" />
+      <circle cx="-68.2" cy="68.2" r="3.1" fill="#000000" stroke="none" />
+      <circle cx="68.2" cy="-68.2" r="9.3" fill="#FFEB3B" stroke="#000000" stroke-width="2" />
+      <circle cx="68.2" cy="-68.2" r="3.1" fill="#000000" stroke="none" />
+      <circle cx="68.2" cy="68.2" r="9.3" fill="#FFEB3B" stroke="#000000" stroke-width="2" />
+      <circle cx="68.2" cy="68.2" r="3.1" fill="#000000" stroke="none" />
+    </g>
+  </g>
+  <g transform="translate(0 332)">
+    <text x="0" y="16" fill="#000000" font-size="16" font-family="IBM Plex Sans" text-anchor="start" font-weight="500">In section</text>
+    <g transform="translate(0 0)">
+      <g transform="translate(0 0)">
+        <path d="M.5 91.5h52v66H.5M153.5 91.5h-52v66h52" stroke="#000000" fill="#F7F7F7" />
+        <path d="M.5 91.5v66M153.5 91.5v66" stroke="#D9D9D9" fill="none" />
+        <path d="M.5 158.5h153v5H.5Z" stroke="#000000" fill="#000000" />
+        <path d="M77 165v51" stroke="#6E6E6E" fill="none" />
+        <text x="77" y="237" fill="#000000" font-size="14" font-family="IBM Plex Sans" text-anchor="middle">Black cloth</text>
+        <path d="M6 92.5v64M2 92.5h8m-8 64h8" stroke="#6E6E6E" fill="none" />
+        <text x="14" y="129" fill="#000000" font-size="14" font-family="IBM Plex Mono" text-anchor="start">3</text>
+        <text x="25" y="129" fill="#555555" font-size="14" font-family="IBM Plex Sans" text-anchor="start">mm</text>
+      </g>
+      <g transform="translate(181 0)">
+        <path d="M.5 91.5h52v66H.5M153.5 91.5h-52v66h52" stroke="#000000" fill="#F7F7F7" />
+        <path d="M.5 91.5v66M153.5 91.5v66" stroke="#D9D9D9" fill="none" />
+        <path d="M.5 158.5H23v5H.5M153.5 158.5H131v5h22.5" stroke="#000000" fill="#000000" />
+        <path d="M29.5 158.5h21v16h-21ZM103.5 158.5h21v16h-21Z" stroke="#000000" fill="#000000" />
+        <path d="M.5 175.5h65v14H.5M153.5 175.5h-65v14h65" stroke="#000000" fill="#D9D9D9" />
+        <path d="M43.5 190.5h67v21h-67Z" stroke="#000000" fill="#F7F7F7" stroke-width="2" />
+        <path d="M77 212v8" stroke="#6E6E6E" fill="none" />
+        <text x="77" y="241" fill="#000000" font-size="14" font-family="IBM Plex Sans" text-anchor="middle">Microphone</text>
+        <path d="M77 70v124" stroke="#6E6E6E" fill="none" stroke-dasharray="4 4" />
+        <path d="M73 191l4 7 4-7Z" stroke="#000000" fill="#000000" />
+        <path d="M114.5 166.5h28V70" stroke="#6E6E6E" fill="none" />
+        <text x="142" y="61" fill="#555555" font-size="14" font-family="IBM Plex Sans" text-anchor="middle">Seal</text>
+      </g>
+      <path d="M101.5 68V56.5h-49V68" stroke="#6E6E6E" fill="none" />
+      <text x="66" y="47" fill="#000000" font-size="14" font-family="IBM Plex Mono" text-anchor="start">2</text>
+      <text x="77" y="47" fill="#000000" font-size="14" font-family="IBM Plex Sans" text-anchor="start">mm</text>
+    </g>
+  </g>
+</svg>

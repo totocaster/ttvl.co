@@ -1,0 +1,30 @@
+{{- /* The two results are captures from the prototype. The extra labels
+       make the sheets themselves operate the same native radio group. */ -}}
+{{- $id := printf "deskcam-%s-%d" (substr (md5 .Page.RelPermalink) 0 6) .Ordinal -}}
+{{- $src := "/visuals/concepts/2026-12-07-deskcam" -}}
+{{- $alt := "Two sheets on a desk, a large drawing of a blue chair on the left and a smaller drawing of an orange lamp on the right." -}}
+<figure class="instrument deskcam-paper">
+  <aside class="figure-interactive" aria-label="Paper capture" data-ready>
+    <div class="instrument__controls">
+      <span class="states" role="radiogroup" aria-label="Show the desk or a straightened sheet">
+        <span class="segmented">
+          {{- range $i, $name := slice "Desk" "Chair" "Lamp" -}}
+          <label><input id="{{ $id }}-{{ $name }}" type="radio" name="{{ $id }}" value="{{ add $i 1 }}"{{ if eq $i 0 }} checked{{ end }}><span>{{ $name }}</span></label>
+          {{- end -}}
+        </span>
+      </span>
+    </div>
+    <div class="deskcam-paper__frame">
+      <div data-state="1">
+        <img src="{{ $src }}-desk.webp" alt="{{ $alt }}" loading="lazy">
+        <label for="{{ $id }}-Chair" class="deskcam-paper__chair" aria-hidden="true"></label>
+        <label for="{{ $id }}-Lamp" class="deskcam-paper__lamp" aria-hidden="true"></label>
+      </div>
+      <img data-state="2" src="{{ $src }}-chair.webp" alt="The straightened landscape sheet with the blue chair and its smaller side and front views." loading="lazy">
+      <img data-state="3" src="{{ $src }}-lamp.webp" alt="The straightened portrait sheet with the orange desk lamp and details of its hinge." loading="lazy">
+      <label for="{{ $id }}-Desk" class="deskcam-paper__reset" aria-hidden="true"></label>
+    </div>
+  </aside>
+  <img class="figure-static" src="{{ printf "%s-desk.webp" $src | absURL }}" alt="{{ $alt }}" loading="lazy">
+  <figcaption><span class="figure-interactive">Pick either sheet to see what I’d like to paste. Pick it again to go back.</span><span class="figure-static">The two sheets in the browser mock-up.</span></figcaption>
+</figure>

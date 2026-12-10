@@ -4,7 +4,6 @@
 
 // The first visible year sits on the head, as the first block does, even
 // when the filter has hidden the years above it.
-main .notes-year:nth-child(1 of .notes-year:not([hidden])),
-main .project-year:nth-child(1 of .project-year:not([hidden])) {
+main .notes-year:nth-child(1 of .notes-year:not([hidden])) {
   margin-top: 0;
 }

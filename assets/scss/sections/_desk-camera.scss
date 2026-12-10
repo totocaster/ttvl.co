@@ -1,0 +1,47 @@
+// The photograph fills the same width as the clip above it.
+.instrument.deskcam-paper {
+  max-width: $max-width-bleed;
+}
+
+// Keep the desk still while switching between landscape and portrait.
+.deskcam-paper__frame {
+  position: relative;
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: $radius;
+
+  img,
+  label {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  label {
+    cursor: pointer;
+  }
+
+  // The four corners Vision found for each sheet in the 1672 × 941 frame.
+  .deskcam-paper__chair {
+    clip-path: polygon(2.24% 13.80%, 64.31% 4.26%, 68.29% 81.80%, 4.55% 91.72%);
+  }
+
+  .deskcam-paper__lamp {
+    clip-path: polygon(72.25% 11.96%, 97.83% 18.41%, 93.73% 80.84%, 67.94% 74.77%);
+  }
+
+  @media (hover: hover) {
+    [data-state] label:hover {
+      background: var(--highlight);
+      opacity: 0.35;
+    }
+  }
+}
+
+.deskcam-paper:has(.states input[value="1"]:checked) .deskcam-paper__reset {
+  display: none;
+}

@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="hub">
+  {{ partial "page-head.html" . }}
+  <div class="block">
+    <div class="rail"><p class="meta">{{ partial "rail-door.html" (dict "url" "/projects/" "label" "All projects") }}</p></div>
+    <div class="main">
+      <div class="projects-grid">
+        {{- range .RegularPages.ByLastmod.Reverse }}
+        {{ partial "card.html" (dict "page" . "variant" "concept") }}
+        {{- else }}
+        <p>No concepts at the moment.</p>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,13 @@
+{{- /* What a project or concept offers to take away, read from its links:
+     "files" when it links into /downloads/ or to a print-model host
+     (Printables, MakerWorld, Thingiverse, Thangs), "code" when it links
+     to GitHub. Reads the body and the `resources:` front matter. Returns a
+     slice for the Projects hub's You can take facet (partials/card.html
+     writes it as data-take; layouts/projects/list.html counts it).
+       {{ $take := partialCached "project-offers.html" $page $page.Path }} */ -}}
+{{- $links := .RawContent -}}
+{{- range .Params.resources }}{{ $links = printf "%s %v" $links .url }}{{ end -}}
+{{- $take := slice -}}
+{{- if findRE `/downloads/|printables\.com|makerworld\.com|thingiverse\.com|thangs\.com` $links 1 }}{{ $take = $take | append "files" }}{{ end -}}
+{{- if findRE `github\.com/` $links 1 }}{{ $take = $take | append "code" }}{{ end -}}
+{{- return $take -}}

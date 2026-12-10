@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="335" height="726" viewBox="0 0 335 726" fill="none">
+<g transform="translate(0 0)">
+<text x="1" y="17" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000000">Through the monitor hook</text>
+<rect data-part="hardware" x="80" y="242" width="35.26" height="68.02" fill="#D9D9D9" stroke="#7A7A7A"/>
+<path d="M131.37 299.28 L131.37 104.53 L94.32 85.38 L88.95 80 L37.04 80 L37.04 92.53 L41.69 92.53 L45.99 88.24 L83.58 88.24 L117.95 110.26 L117.95 233.05 L73.91 233.05 L73.91 243.79 L75.17 259 L78.75 259 L79.64 257.57 L79.64 242 L115.62 242 L115.62 297.85 L116.52 299.28 Z" data-part="bracket" fill="#FF4F00" fill-opacity=".64" fill-rule="evenodd" stroke="#000000" stroke-width="1"/>
+<path d="M37.04 80 L37.04 63.9" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M94.32 85.38 L94.32 63.9" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M37.04 63.9 L94.32 63.9" stroke="#000000" stroke-width="1.35" fill="none"/>
+<path d="M37.04 63.9 L42.04 66.1 L42.04 61.7 Z" fill="#000000"/>
+<path d="M94.32 63.9 L89.32 61.7 L89.32 66.1 Z" fill="#000000"/>
+<path d="M65.68 63.9 L65.68 45 L169 45" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<text x="177" y="49" font-family="IBM Plex Mono" font-size="14" fill="#000000">railReach</text>
+<text x="177" y="69" font-family="IBM Plex Sans" font-size="14" fill="#555555"><tspan font-family="IBM Plex Mono">32</tspan> mm</text>
+<path d="M131.37 242 L151 242" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M88.95 80 L151 80" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M151 242 L151 80" stroke="#000000" stroke-width="1.35" fill="none"/>
+<path d="M151 242 L153.2 237 L148.8 237 Z" fill="#000000"/>
+<path d="M151 80 L148.8 85 L153.2 85 Z" fill="#000000"/>
+<path d="M151 158 L169 158" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<text x="177" y="162" font-family="IBM Plex Mono" font-size="14" fill="#000000">shelfHeight</text>
+<text x="177" y="182" font-family="IBM Plex Sans" font-size="14" fill="#555555"><tspan font-family="IBM Plex Mono">90.5</tspan> mm</text>
+<path d="M79.64 247.37 L79.64 254.53" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M115.62 247.37 L115.62 254.53" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M79.64 254.53 L115.62 254.53" stroke="#000000" stroke-width="1.35" fill="none"/>
+<path d="M79.64 254.53 L84.64 256.73 L84.64 252.33 Z" fill="#000000"/>
+<path d="M115.62 254.53 L110.62 252.33 L110.62 256.73 Z" fill="#000000"/>
+<path d="M97.63 254.53 L97.63 324 L169 324" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<text x="177" y="328" font-family="IBM Plex Mono" font-size="14" fill="#000000">jawWidth</text>
+<text x="177" y="348" font-family="IBM Plex Sans" font-size="14" fill="#555555"><tspan font-family="IBM Plex Mono">20.1</tspan> mm</text>
+</g>
+<g transform="translate(0 357)">
+<text x="1" y="17" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000000">Across the folded clip</text>
+<path d="M281.8 127.1 L24.2 127.1 L24.2 203 L43.52 203 L43.52 161.6 L262.48 161.6 L262.48 203 L281.8 203 Z" data-part="bracket" fill="#FF4F00" fill-opacity=".64" fill-rule="evenodd" stroke="#000000" stroke-width="1"/>
+<rect data-part="hardware" x="56.4" y="161.6" width="193.2" height="64.4" fill="#D9D9D9" stroke="#7A7A7A"/>
+<path d="M24.2 127.1 L24.2 94" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M281.8 127.1 L281.8 94" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M24.2 94 L281.8 94" stroke="#000000" stroke-width="1.35" fill="none"/>
+<path d="M24.2 94 L29.2 96.2 L29.2 91.8 Z" fill="#000000"/>
+<path d="M281.8 94 L276.8 91.8 L276.8 96.2 Z" fill="#000000"/>
+<text x="97" y="57" font-family="IBM Plex Mono" font-size="14" fill="#000000">partWidth</text>
+<text x="97" y="77" font-family="IBM Plex Sans" font-size="14" fill="#555555"><tspan font-family="IBM Plex Mono">56</tspan> mm</text>
+<path d="M56.4 226 L56.4 244" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M249.6 226 L249.6 244" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M56.4 244 L249.6 244" stroke="#000000" stroke-width="1.35" fill="none"/>
+<path d="M56.4 244 L61.4 246.2 L61.4 241.8 Z" fill="#000000"/>
+<path d="M249.6 244 L244.6 241.8 L244.6 246.2 Z" fill="#000000"/>
+<text x="95" y="264" font-family="IBM Plex Mono" font-size="14" fill="#000000">clipWidth</text>
+<text x="95" y="284" font-family="IBM Plex Sans" font-size="14" fill="#555555"><tspan font-family="IBM Plex Mono">42</tspan> mm</text>
+<path d="M249.6 185.52 L249.6 186" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M262.48 185.52 L262.48 186" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<path d="M249.6 186 L262.48 186" stroke="#000000" stroke-width="1.35" fill="none"/>
+<path d="M249.6 186 L244.6 183.8 L244.6 188.2 Z" fill="#000000"/>
+<path d="M262.48 186 L267.48 188.2 L267.48 183.8 Z" fill="#000000"/>
+<path d="M256.04 186 L256.04 291 L218 291" stroke="#6E6E6E" stroke-width="1" fill="none"/>
+<text x="179" y="309" font-family="IBM Plex Mono" font-size="14" fill="#000000">clipSidePlay</text>
+<text x="179" y="329" font-family="IBM Plex Sans" font-size="14" fill="#555555"><tspan font-family="IBM Plex Mono">2.8</tspan> mm</text>
+</g>
+<g transform="translate(0 707)">
+<rect x="1" y="0" width="13" height="9" fill="#FF4F00" fill-opacity="0.64" stroke="#000000" stroke-width="1"/>
+<text x="21" y="10" font-family="IBM Plex Sans" font-size="13" fill="#555555">Printed bracket</text>
+<rect x="132" y="0" width="13" height="9" fill="#D9D9D9" fill-opacity="1" stroke="#7A7A7A" stroke-width="1"/>
+<text x="152" y="10" font-family="IBM Plex Sans" font-size="13" fill="#555555">Display and clip</text>
+</g>
+</svg>

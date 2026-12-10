@@ -53,6 +53,7 @@ partialCached keyed on .Path. docs/styleguide.md, End Matter. */ -}}
       {{- else if eq .Section "flaneur" }}{{ $kind = "Dispatch" -}}
       {{- else if eq .Section "traces" }}{{ $kind = "Trace" -}}
       {{- else if .Params.project }}{{ $kind = "Project" -}}
+      {{- else if eq .Section "concepts" }}{{ $kind = "Concept" -}}
       {{- else if .Section }}{{ $kind = .CurrentSection.Title -}}
       {{- else }}{{ $tail = "" -}}
       {{- end }}

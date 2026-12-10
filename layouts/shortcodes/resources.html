@@ -6,7 +6,8 @@ Each entry is one plate (a.file, three across): the type (PDF, STL) or the
 destination (GitHub, Thangs, ...) in Mono at the top, the title, the note
 muted under it, then the size in Mono with Download ↓ for a file, or the
 host with ↗ for a page elsewhere. File plates read type and size from
-static/ at build time. Styled in components/_resources.scss.
+static/ at build time, or from data/spaces.json for a file moved to the
+Space (tools/spaces.py). Styled in components/_resources.scss.
 docs/styleguide.md, Doors, Chips, and the Strip; Page by Page: project page. */ -}}
 {{- $destinations := dict
   "github.com" "GitHub"
@@ -22,12 +23,15 @@ docs/styleguide.md, Doors, Chips, and the Strip; Page by Page: project page. */ 
     {{- $title := replaceRE `^\s*[-*]\s*\[([^\]]+)\].*$` "$1" $line }}
     {{- $url := replaceRE `^\s*[-*]\s*\[[^\]]+\]\(([^)]+)\).*$` "$1" $line }}
     {{- $note := replaceRE `^\s*[-*]\s*\[[^\]]+\]\([^)]+\)\s*[-–:,]*\s*(.*)$` "$1" $line }}
-    {{- if hasPrefix $url "/" }}
-      {{- $ext := strings.TrimPrefix "." (path.Ext $url) | upper }}
+    {{- $address := index (split $url "#") 0 }}
+    {{- $spaced := false }}
+    {{- range first 1 (where (hugo.Data.spaces.files | default slice) "url" $address) }}{{ $spaced = . }}{{ end }}
+    {{- if or (hasPrefix $url "/") $spaced }}
+      {{- $ext := strings.TrimPrefix "." (path.Ext $address) | upper }}
       {{- $size := "" }}
-      {{- $fsPath := printf "static%s" $url }}
-      {{- if os.FileExists $fsPath }}
-        {{- $bytes := (os.Stat $fsPath).Size }}
+      {{- $bytes := 0 }}
+      {{- with $spaced }}{{ $bytes = .bytes }}{{ else }}{{ $fsPath := printf "static%s" $address }}{{ if os.FileExists $fsPath }}{{ $bytes = (os.Stat $fsPath).Size }}{{ end }}{{ end }}
+      {{- if $bytes }}
         {{- if ge $bytes 1048576 }}{{ $size = printf `<span class="n">%.1f</span> MB · ` (div (float $bytes) 1048576) }}{{ else }}{{ $size = printf `<span class="n">%.0f</span> KB · ` (div (float $bytes) 1024) }}{{ end }}
       {{- end }}
   <a class="file" href="{{ $url }}" download><span class="file-type">{{ $ext }}</span><span class="file-name">{{ $title }}</span>{{ with $note }}<span class="file-note">{{ . | markdownify }}</span>{{ end }}<span class="file-action">{{ $size | safeHTML }}Download ↓</span></a>

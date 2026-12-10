@@ -1,12 +1,18 @@
 {{ define "main" }}
-{{- /* Projects hub: the head with the intro as its dek and one switch per
-     hub in the column (the face filters, the door under it opens the hub),
-     then year blocks (Ongoing, 2026, …) of cards. The filter is
-     assets/js/category-filter.js: each year block is a [data-filter-group],
-     every card carries data-category, each switch face is a
-     [data-filter-control] button, and the head rail's count follows the
-     filter. docs/styleguide.md, Page by Page: Projects hub. */ -}}
-{{- $projects := sort (uniq (where site.Pages "Params.project" "!=" nil)) "Date" "desc" -}}
+{{- /* Projects hub: every project and concept, newest first, in year groups
+     (Ongoing, 2026, …) that head their cards in the column. The rail
+     beside them holds the facets (partials/project-facets.html): Show
+     (projects or concepts, only when there are concepts), Hub, and You can
+     take (files to print or make, code on GitHub), and stays in view while
+     the cards scroll. When the rail stacks, the facets move into a sheet
+     behind the Filter key under the dek, with a chip for each choice made.
+     The filter is assets/js/project-facets.js: cards carry data-show,
+     data-category (the hub), and data-take (partials/card.html with
+     "facets"), and each year is a [data-filter-group].
+     docs/styleguide.md, Page by Page: Projects hub. */ -}}
+{{- $projects := where site.Pages "Params.project" "!=" nil -}}
+{{- $concepts := where (where site.RegularPages "Section" "concepts") "Params.concept" "!=" nil -}}
+{{- $items := sort (uniq (union $projects $concepts)) "Date" "desc" -}}
 
 {{- /* The intro paragraph is the head's dek. */ -}}
 {{- $content := string .Content -}}
@@ -16,76 +22,106 @@
   {{- $content = replaceRE `^\s*<p>(?s:.*?)</p>` "" $content 1 -}}
 {{- end -}}
 
-{{- /* The rail of hubs, from each hub's filter_* front matter. */ -}}
-{{- $slugs := slice -}}
-{{- range $projects -}}
-  {{- with .Params.project.category -}}
-    {{- $cat := trim . "/" -}}
-    {{- if not (in $slugs $cat) }}{{ $slugs = $slugs | append $cat }}{{ end -}}
+{{- /* Every item's hub and offers, counted for the facets' first state. */ -}}
+{{- $hubCounts := dict "" (len $items) -}}
+{{- $files := 0 -}}
+{{- $code := 0 -}}
+{{- range $items -}}
+  {{- with or .Params.project .Params.concept -}}
+    {{- with .category -}}
+      {{- $slug := trim . "/" -}}
+      {{- $hubCounts = merge $hubCounts (dict $slug (add (index $hubCounts $slug | default 0) 1)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $take := partialCached "project-offers.html" . .Path -}}
+  {{- if in $take "files" }}{{ $files = add $files 1 }}{{ end -}}
+  {{- if in $take "code" }}{{ $code = add $code 1 }}{{ end -}}
+{{- end -}}
+
+{{- /* The hubs, named and ordered by each hub's filter_* front matter:
+     weighted hubs first, the rest alphabetical. */ -}}
+{{- $hubs := slice -}}
+{{- range $slug, $n := $hubCounts -}}
+  {{- if ne $slug "" -}}
+    {{- $hub := site.GetPage (printf "/%s" $slug) -}}
+    {{- $hubs = $hubs | append (dict
+      "slug" $slug
+      "label" (or (and $hub $hub.Params.filter_label) (title (humanize $slug)))
+      "title" (or (and $hub $hub.Title) (title (humanize $slug)))
+      "url" (and $hub $hub.RelPermalink)
+      "weight" (or (and $hub $hub.Params.filter_weight) 99)
+    ) -}}
   {{- end -}}
 {{- end -}}
-{{- $categories := slice -}}
-{{- range sort $slugs -}}
-  {{- $slug := . -}}
-  {{- $hub := site.GetPage (printf "/%s" $slug) -}}
-  {{- $categories = $categories | append (dict
-    "slug" $slug
-    "label" (or (and $hub $hub.Params.filter_label) (title (humanize $slug)))
-    "dek" (and $hub $hub.Params.filter_dek)
-    "title" (or (and $hub $hub.Title) (title (humanize $slug)))
-    "url" (and $hub $hub.RelPermalink)
-    "weight" (or (and $hub $hub.Params.filter_weight) 99)
-  ) -}}
-{{- end -}}
-{{- /* Weighted hubs lead the rail; the rest stay alphabetical. */ -}}
-{{- $ordered := slice -}}
-{{- range sort (where $categories "weight" "ne" 99) "weight" }}{{ $ordered = $ordered | append . }}{{ end -}}
-{{- range where $categories "weight" 99 }}{{ $ordered = $ordered | append . }}{{ end -}}
-{{- $categories = $ordered -}}
+{{- $hubs = sort (sort $hubs "slug") "weight" -}}
 
-{{- /* One switch per hub: the face (a button) filters, the door opens the hub. */ -}}
-{{- $counts := dict -}}
-{{- range $projects }}{{ with .Params.project.category }}{{ $cat := trim . "/" }}{{ $counts = merge $counts (dict $cat (add (index $counts $cat | default 0) 1)) }}{{ end }}{{ end -}}
-{{- $switches := `<div class="switches" role="group" aria-label="Hubs">` -}}
-{{- range $categories -}}
-  {{- $n := index $counts .slug | default 0 -}}
-  {{- $switches = printf `%s<div class="switch"><button type="button" class="switch-key" data-filter-control data-category="%s" aria-pressed="false"><span class="switch-name">%s</span><span class="switch-count">%s</span>%s</button>%s</div>` $switches .slug (htmlEscape .label) (partial "count.html" (dict "n" $n "one" "project" "many" "projects")) (cond (ne .dek "") (printf `<span class="switch-dek">%s</span>` (htmlEscape .dek)) "") (cond (ne .url "") (printf `<a class="switch-door" href="%s">Open the hub →</a>` .url) "") -}}
-{{- end -}}
-{{- $switches = printf `%s</div><p class="legend">Press a hub to show only its projects, again for everything · the door opens the hub.</p>` $switches -}}
+{{- $counts := dict
+  "show" (dict "" (len $items) "projects" (len $projects) "concepts" (len $concepts))
+  "hub" $hubCounts
+  "take" (dict "" (len $items) "files" $files "code" $code)
+-}}
+{{- $facets := dict "hubs" $hubs "counts" $counts "concepts" (gt (len $concepts) 0) -}}
+
+{{- /* Under the dek, once the rail stacks: the Filter key and the chips.
+     The script shows it; without the script every card stays in view. */ -}}
+{{- $bar := `<div class="facets-bar" data-facets-bar hidden><button type="button" class="btn quiet facets-key" aria-haspopup="dialog" aria-controls="facets-sheet"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg><span>Filter<span class="facets-key-count"></span></span></button><div class="facets-chips" data-facets-chips></div></div>` -}}
 
 {{- $ongoing := slice -}}
 {{- $dated := slice -}}
-{{- range $projects -}}
-  {{- if eq (lower (printf "%v" .Params.project.year)) "ongoing" }}{{ $ongoing = $ongoing | append . }}{{ else }}{{ $dated = $dated | append . }}{{ end -}}
+{{- $yearOf := dict -}}{{/* a project's year, else a concept's date's year */}}
+{{- range $items -}}
+  {{- $y := .Date.Format "2006" -}}
+  {{- with .Params.project }}{{ $y = lower (printf "%v" .year) }}{{ end -}}
+  {{- $yearOf = merge $yearOf (dict .Path $y) -}}
+  {{- if eq $y "ongoing" }}{{ $ongoing = $ongoing | append . }}{{ else }}{{ $dated = $dated | append . }}{{ end -}}
 {{- end -}}
 {{- $groups := slice -}}
-{{- with $ongoing }}{{ $groups = $groups | append (dict "key" "Ongoing" "pages" (sort . "Date" "desc")) }}{{ end -}}
+{{- with $ongoing }}{{ $groups = $groups | append (dict "key" "Ongoing" "pages" .) }}{{ end -}}
 {{- $years := slice -}}
-{{- range $dated }}{{ $y := printf "%v" .Params.project.year }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end -}}
+{{- range $dated }}{{ $y := index $yearOf .Path }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end -}}
 {{- range sort $years "value" "desc" -}}
   {{- $year := . -}}
   {{- $in := slice -}}
-  {{- range $dated }}{{ if eq (printf "%v" .Params.project.year) $year }}{{ $in = $in | append . }}{{ end }}{{ end -}}
+  {{- range $dated }}{{ if eq (index $yearOf .Path) $year }}{{ $in = $in | append . }}{{ end }}{{ end -}}
   {{- $groups = $groups | append (dict "key" $year "pages" $in) -}}
 {{- end }}
-<article class="hub projects-hub">
-  {{ partial "page-head.html" (dict "page" . "dek" $dek "extra" ($switches | safeHTML)) }}
+<article class="hub projects-hub" data-facets-root>
+  {{ partial "page-head.html" (dict "page" . "dek" $dek "extra" ($bar | safeHTML)) }}
   {{- with trim $content " \n\t" }}{{ partial "block-body.html" . }}{{ end }}
-  {{- range $groups }}
-  <section class="block year project-year" data-filter-group>
-    <div class="rail"><h2>{{ .key }}</h2></div>
-    <div class="main">
-      <div class="projects-grid">
-        {{- range .pages }}
-        {{ partial "card.html" (dict "page" .) }}
-        {{- end }}
-      </div>
+  <div class="block projects-index">
+    <div class="rail">
+      {{ partial "project-facets.html" (merge $facets (dict "variant" "rail")) }}
     </div>
-  </section>
-  {{- else }}
-  <div class="block body"><div class="rail"></div><div class="main prose"><p>No projects yet.</p></div></div>
-  {{- end }}
+    <div class="main">
+      {{- range $groups }}
+      <section class="project-year" data-filter-group>
+        <h2 class="project-year-head">{{ .key }}</h2>
+        <div class="projects-grid">
+          {{- range .pages }}
+          {{ partial "card.html" (dict "page" . "facets" true) }}
+          {{- end }}
+        </div>
+      </section>
+      {{- else }}
+      <p>No projects yet.</p>
+      {{- end }}
+      <p class="facets-empty" data-facets-empty hidden>Nothing matches every filter. <button type="button" class="facets-clear" data-facet-clear>Clear all</button></p>
+    </div>
+  </div>
+  <dialog class="facets-sheet" id="facets-sheet" aria-labelledby="facets-sheet-title">
+    <div class="facets-sheet-head">
+      <p class="facets-sheet-title" id="facets-sheet-title">Filter</p>
+      <button type="button" class="btn quiet" data-sheet-close>Close</button>
+    </div>
+    <div class="facets-sheet-body">
+      {{ partial "project-facets.html" (merge $facets (dict "variant" "sheet")) }}
+    </div>
+    <div class="facets-sheet-foot">
+      <button type="button" class="facets-clear" data-facet-clear hidden>Clear all</button>
+      <button type="button" class="btn" data-sheet-close data-facets-result>Show {{ len $items }} {{ cond (gt (len $concepts) 0) "projects and concepts" "projects" }}</button>
+    </div>
+  </dialog>
 </article>
-{{ $categoryFilter := resources.Get "js/category-filter.js" | js.Build (dict "minify" true) | resources.Fingerprint }}
-<script src="{{ $categoryFilter.RelPermalink }}" defer></script>
+{{ $facetsJS := resources.Get "js/project-facets.js" | js.Build (dict "minify" true) | resources.Fingerprint }}
+<script src="{{ $facetsJS.RelPermalink }}" defer></script>
 {{ end }}

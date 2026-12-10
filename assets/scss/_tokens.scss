@@ -25,6 +25,9 @@
 //                    ramp. Tone 4 sits below 3:1 by design (2.5:1 light,
 //                    2.8:1 dark) and always carries a label. docs/figures.md
 //   --term*          the terminal block, dark in both themes
+//   --blueprint      a concept's tile: its frame and 2 px shadow, the color of
+//                    the blueprint's lines (blue on white in light, grey on
+//                    dark grey in dark; tools/blueprint.py draws the files)
 //   --tile-dim       the brightness of a picture tile at rest: 1 in light;
 //                    .86 in dark, so a white poster, plate, or paper scan
 //                    rests just under the text's brightness instead of
@@ -54,6 +57,7 @@
   --term: #161616;
   --term-ink: #e6e6e6;
   --term-faint: #8f8f8f;
+  --blueprint: #1a4ca8;
   --tile-dim: 1;
 }
 
@@ -74,6 +78,7 @@
     --tone-3: #7f7f7f;
     --tone-4: #5c5c5c;
     --term: #0a0a0a;
+    --blueprint: #969ca3;
     --tile-dim: 0.86;
   }
 }

@@ -10,14 +10,21 @@
      reads "Since YYYY · hub"; traces
      read "date · kind". Optional project.since (a year) and project.kind
      (a word) override the year and the hub for work without a category.
-     A project card always carries data-category (empty without a hub) so
-     the Projects filter hides it under any one hub and shows it when no
-     switch is pressed. The tile's picture is saved to cover 640 × 360
-     (partials/sized-image.html), twice the tile's width on a wide screen.
-     docs/styleguide.md, Cards. */ -}}
+     A concept (a page with a `concept` block and no `project`) reads
+     "Concept · hub" and shows its `concept.blueprint` when it has one, with
+     the -dark file beside it as the dark-mode source; the tile keeps its
+     color at rest on a --blueprint frame and shadow (tools/blueprint.py
+     draws both files). A project card always carries data-category (empty
+     without a hub); pass "facets" true (the Projects hub) to add data-show
+     (projects or concepts) and data-take (partials/project-offers.html) for
+     assets/js/project-facets.js. The tile's picture is saved to cover
+     640 × 360 (partials/sized-image.html), twice the tile's width on a wide
+     screen. docs/styleguide.md, Cards. */ -}}
 {{- $page := .page -}}
 {{- $variant := .variant | default "project" -}}
 {{- $img := "" -}}
+{{- $imgDark := "" -}}
+{{- $concept := false -}}
 {{- $desc := "" -}}
 {{- $category := "" -}}
 {{- $label := slice -}}
@@ -37,11 +44,21 @@
   {{- with $page.Date }}{{ if not .IsZero }}{{ $label = $label | append (printf `<time datetime="%s">%s</time>` (.Format "2006-01-02") (.Format "2006-01-02")) }}{{ end }}{{ end -}}
   {{- with $page.Params.trace.kind }}{{ $label = $label | append (htmlEscape .) }}{{ end -}}
 {{- else -}}
-  {{- $proj := $page.Params.project | default (dict) -}}
+  {{- $proj := or $page.Params.project $page.Params.concept (dict) -}}
+  {{- $concept = and (not $page.Params.project) (isset $page.Params "concept") -}}
   {{- $img = $proj.image -}}
+  {{- if $concept -}}
+    {{- with $proj.blueprint -}}
+      {{- $img = . -}}
+      {{- $dark := replaceRE `(\.\w+)$` "-dark$1" . -}}
+      {{- if fileExists (printf "static%s" $dark) }}{{ $imgDark = $dark }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
   {{- $desc = or $proj.description $page.Params.description -}}
   {{- with $proj.category }}{{ $category = trim . "/" }}{{ end -}}
-  {{- if eq (printf "%v" $proj.year) "ongoing" -}}
+  {{- if $concept -}}
+    {{- $label = $label | append `<span class="card-concept">Concept</span>` -}}
+  {{- else if eq (printf "%v" $proj.year) "ongoing" -}}
     {{- $since := $proj.since -}}
     {{- if not $since -}}
       {{- with $page.RegularPages.ByDate }}{{ $since = (index . 0).Date.Year }}{{ else }}{{ if not $page.Date.IsZero }}{{ $since = $page.Date.Year }}{{ end }}{{ end -}}
@@ -55,10 +72,12 @@
   {{- else -}}
     {{- with $proj.category }}{{ with site.GetPage . }}{{ $label = $label | append (printf `<span class="filter-key">%s</span>` (htmlEscape (.Params.filter_label | default .Title))) }}{{ end }}{{ end -}}
   {{- end -}}
-{{- end }}
-<div class="card{{ if eq $variant "research" }} research-card{{ end }}"{{ if eq $variant "trace" }}{{ with $category }} data-category="{{ . }}"{{ end }}{{ else if eq $variant "project" }} data-category="{{ $category }}"{{ end }}>
+{{- end -}}
+{{- $take := slice -}}
+{{- if .facets }}{{ $take = partialCached "project-offers.html" $page $page.Path }}{{ end }}
+<div class="card{{ if eq $variant "research" }} research-card{{ end }}{{ if $concept }} is-concept{{ end }}"{{ if eq $variant "trace" }}{{ with $category }} data-category="{{ . }}"{{ end }}{{ else if eq $variant "project" }} data-category="{{ $category }}"{{ end }}{{ if .facets }} data-show="{{ cond $concept "concepts" "projects" }}" data-take="{{ delimit $take " " }}"{{ end }}>
   <a class="tile{{ if and $number (not $img) }} research-card__type{{ end }}{{ if and (eq $variant "research") (eq $page.Params.image_presentation "cutout") }} research-card__cutout{{ end }}" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">
-    {{- with $img }}{{ $sized := partialCached "sized-image.html" (dict "src" . "width" 640 "height" 360) . 640 360 }}<img src="{{ $sized.src }}"{{ with $sized.width }} width="{{ . }}" height="{{ $sized.height }}"{{ end }} alt="" loading="lazy" />{{ else }}{{ with $number }}<span class="n research-card__number">{{ . }}</span>{{ with partial "research-category.html" $page }}<span class="research-card__kind">{{ . }}</span>{{ end }}{{ end }}{{ end -}}
+    {{- with $img }}{{ $sized := partialCached "sized-image.html" (dict "src" . "width" 640 "height" 360) . 640 360 }}{{ with $imgDark }}<picture><source media="(prefers-color-scheme: dark)" srcset="{{ (partialCached "sized-image.html" (dict "src" . "width" 640 "height" 360) . 640 360).src }}" />{{ end }}<img src="{{ $sized.src }}"{{ with $sized.width }} width="{{ . }}" height="{{ $sized.height }}"{{ end }} alt="" loading="lazy" />{{ if $imgDark }}</picture>{{ end }}{{ else }}{{ with $number }}<span class="n research-card__number">{{ . }}</span>{{ with partial "research-category.html" $page }}<span class="research-card__kind">{{ . }}</span>{{ end }}{{ end }}{{ end -}}
   </a>
   {{- with $label }}
   <p class="card-label"><span>{{ delimit . " · " | replaceRE ` · (<span class="filter-key">)` "<span class=\"filter-key\"> · " | replaceRE `(<span class="filter-key"> · )<span class="filter-key">` "$1" | safeHTML }}</span></p>
