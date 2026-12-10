@@ -47,6 +47,7 @@
   {{- $proj := or $page.Params.project $page.Params.concept (dict) -}}
   {{- $concept = and (not $page.Params.project) (isset $page.Params "concept") -}}
   {{- $img = $proj.image -}}
+  {{- $imgDark = $proj.image_dark | default "" -}}
   {{- if $concept -}}
     {{- with $proj.blueprint -}}
       {{- $img = . -}}

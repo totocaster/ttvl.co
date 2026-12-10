@@ -1,7 +1,7 @@
 ---
 title: Remote AI Speaker
 date: 2026-12-07
-description: "I’d like to talk to my Mac mini from anywhere in the studio."
+description: "I’d like a speaker I could carry around the studio and ask where I put things."
 draft: true
 concept:
   category: /project-humane
@@ -23,7 +23,7 @@ I’m thinking of a little battery-powered speaker I could carry around the stud
 
 ## Talking Back
 
-Nemo is what I call my Mac mini. I’d like to hold down the big orange key to talk to Nemo, or say a wake word if both my hands are busy. Nemo could open a voice session with [OpenAI’s Realtime API](https://developers.openai.com/api/docs/guides/realtime-webrtc/) over WebRTC and give the assistant access to the studio catalog and controls.
+I’d like to hold down the big orange key to talk, or say a wake word if both my hands are busy. I’m designing it around [OpenAI’s Realtime API](https://developers.openai.com/api/docs/guides/realtime/). What I hook it up to on the other end can come later.
 
 I’d also like to be able to interrupt it. Could the microphones pick up my voice while four little loudspeakers a few centimeters away are busily explaining where I put the soldering iron?
 
@@ -53,4 +53,4 @@ The test I have in mind is to walk around the table while the speaker is talking
 
 - In the latest model, the microphone board and the speakers would go in from underneath. That would let me print the top and the grille in one piece. The slicer’s estimate for all eight parts is just under 21 hours.
 - The animation above simulates a voice moving around the speaker. I’d like to see how closely the light could follow an actual person.
-- After a few variations on a rectangular box, I sketched [a cylinder on a yellow piece of paper](/concepts/desk-camera/). One big round key instead of two.
+- After a few variations on a rectangular box, I sketched [a cylinder on a yellow piece of paper](/visuals/concepts/2026-12-07-remote-ai-speaker-sketch.jpg). One big round key instead of two.
