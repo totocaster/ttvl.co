@@ -61,7 +61,8 @@
     {{- /* Stream: count · Status / Updated date. The masthead already
          marks Research as current, so the rail names no parent. */ -}}
     {{- $listed = $p.RegularPages -}}
-    {{- $also = slice (title ($p.Params.status | default "active")) -}}
+    {{- /* An archived stream's second line says so, with the date. */ -}}
+    {{- if not (and (eq $p.Params.status "archived") $p.Params.archived) }}{{ $also = slice (title ($p.Params.status | default "active")) }}{{ end -}}
   {{- else -}}
     {{- /* Hub: count · RSS (every stream) / Updated date */ -}}
     {{- $listed = $p.RegularPagesRecursive -}}
@@ -172,6 +173,10 @@
   {{- end -}}
 {{- end -}}
 {{- with $updated }}{{ $two = slice (printf `Updated <time datetime="%s">%s</time>` . .) }}{{ end -}}
+{{- /* An archived research stream says when it was set aside instead. */ -}}
+{{- if and (eq $p.Section "research") (eq $p.Kind "section") (eq $p.Params.status "archived") -}}
+  {{- with $p.Params.archived }}{{ $d := (time.AsTime .).Format "2006-01-02" }}{{ $two = slice (printf `Archived <time datetime="%s">%s</time>` $d $d) }}{{ end -}}
+{{- end -}}
 
 {{- $lines := slice -}}
 {{- range slice $one $two -}}

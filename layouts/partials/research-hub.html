@@ -2,9 +2,15 @@
      feed after the count in the rail (page-meta.html), and one door per stream under the dek
      (the whole tile opens the stream: its count, status, pulse, and
      description), then Latest: the newest entries from every stream as
-     cards, each with its first figure. The streams' own pages list their
+     cards, each with its first figure, then the Archive: a row per stream
+     set aside (status: archived), newest first. Archived streams have no
+     door, and their entries leave Latest. The streams' own pages list their
      entries. docs/styleguide.md, Page by Page (Research hub). */ -}}
-{{- $streams := .Sections.ByWeight -}}
+{{- $streams := slice -}}
+{{- $archived := slice -}}
+{{- range .Sections.ByWeight -}}
+  {{- if eq .Params.status "archived" }}{{ $archived = $archived | append . }}{{ else }}{{ $streams = $streams | append . }}{{ end -}}
+{{- end -}}
 
 {{- /* The intro is one paragraph; it stands as the head's dek. A longer
      intro falls back to the description as the dek and the body block. */ -}}
@@ -30,7 +36,11 @@
 {{ partial "block-body.html" .Content }}
 {{- end }}
 
-{{- with first 6 .RegularPagesRecursive.ByDate.Reverse }}
+{{- $latest := slice -}}
+{{- range .RegularPagesRecursive.ByDate.Reverse -}}
+  {{- if ne .CurrentSection.Params.status "archived" }}{{ $latest = $latest | append . }}{{ end -}}
+{{- end -}}
+{{- with first 6 $latest }}
 <section class="block">
   <div class="rail"><h2>Latest</h2></div>
   <div class="main">
@@ -39,6 +49,26 @@
       {{ partial "card.html" (dict "page" . "variant" "research") }}
       {{- end }}
     </div>
+  </div>
+</section>
+{{- end }}
+
+{{- with $archived }}
+<section class="block">
+  <div class="rail"><h2>Archive</h2></div>
+  <div class="main">
+    <ul class="rows">
+      {{- range sort . "Params.archived" "desc" }}
+      {{- $d := (time.AsTime (.Params.archived | default .Lastmod)).Format "2006-01-02" }}
+      {{ partial "row.html" (dict
+        "meta" (printf `<time datetime="%s">%s</time>` $d $d | safeHTML)
+        "url" .RelPermalink
+        "title" .Title
+        "dek" .Description
+      ) }}
+      {{- end }}
+    </ul>
+    <p class="legend">Streams I’ve set aside. Their pages and entries stay where they were.</p>
   </div>
 </section>
 {{- end }}

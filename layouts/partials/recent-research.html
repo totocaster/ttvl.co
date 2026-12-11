@@ -1,6 +1,9 @@
 {{- /* Home: the Research block. The five newest entries across every
-     stream as rows without tails. */ -}}
-{{- $entries := (where site.RegularPages "Section" "research").ByDate.Reverse -}}
+     stream but the archived ones, as rows without tails. */ -}}
+{{- $entries := slice -}}
+{{- range (where site.RegularPages "Section" "research").ByDate.Reverse -}}
+  {{- if ne .CurrentSection.Params.status "archived" }}{{ $entries = $entries | append . }}{{ end -}}
+{{- end -}}
 {{- with $entries }}
 <section class="block">
   <div class="rail">
