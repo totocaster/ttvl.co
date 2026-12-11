@@ -11,6 +11,16 @@
       "file": "social/bookbinding/corner-cutting-jig.jpg",
       "style": "project"
     },
+    "social/concepts": {
+      "hash": "9900a6473e3320dd",
+      "file": "social/concepts.png",
+      "style": "hub"
+    },
+    "social/concepts/remote-ai-speaker": {
+      "hash": "a66c3df48c0d051e",
+      "file": "social/concepts/remote-ai-speaker.png",
+      "style": "article"
+    },
     "social/darkroom": {
       "hash": "fb1e32a625a0657e",
       "file": "social/darkroom.png",

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="335" height="751" viewBox="0 0 335 751" fill="none">
+<text x="0" y="14" font-family="IBM Plex Sans" font-size="14" fill="#6E6E6E">In the room</text>
+<rect x="1" y="25" width="198" height="62" fill="#F7F7F7" stroke="#000" stroke-width="2"/>
+<text x="12" y="50" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000">Speaker</text>
+<text x="12" y="72" font-family="IBM Plex Sans" font-size="14" fill="#555555">Listens and talks</text>
+<path d="M40.5 95V129" stroke="#000"/>
+<path d="M40.5 89l-3.0 6h6z" fill="#000"/>
+<path d="M40.5 135l-3.0 -6h6z" fill="#000"/>
+<text x="52.5" y="117" font-family="IBM Plex Sans" font-size="14" fill="#6E6E6E">Voice</text>
+<text x="0" y="154" font-family="IBM Plex Sans" font-size="14" fill="#6E6E6E">On the other end</text>
+<rect x="0.5" y="164.5" width="199.0" height="63.0" fill="#FFFFFF" stroke="#000" stroke-width="1"/>
+<text x="12" y="190" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000">Agent</text>
+<text x="12" y="212" font-family="IBM Plex Sans" font-size="14" fill="#555555">My own, or GPT-Live</text>
+<path d="M40.5 235V269" stroke="#000"/>
+<path d="M40.5 229l-3.0 6h6z" fill="#000"/>
+<path d="M40.5 275l-3.0 -6h6z" fill="#000"/>
+<text x="52.5" y="257" font-family="IBM Plex Sans" font-size="14" fill="#6E6E6E">One protocol</text>
+<text x="0" y="294" font-family="IBM Plex Sans" font-size="14" fill="#6E6E6E">Wherever it is</text>
+<rect x="0.5" y="304.5" width="334" height="357" fill="#FFFFFF" stroke="#D9D9D9"/>
+<text x="14" y="330" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000">Studio</text>
+<rect x="14.5" y="344.5" width="306.0" height="63.0" fill="#FFFFFF" stroke="#000" stroke-width="1"/>
+<text x="26" y="370" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000">Drawer catalog</text>
+<text x="26" y="392" font-family="IBM Plex Sans" font-size="14" fill="#555555">Where the soldering iron is</text>
+<rect x="14.5" y="424.5" width="306.0" height="63.0" fill="#FFFFFF" stroke="#000" stroke-width="1"/>
+<text x="26" y="450" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000">Lights</text>
+<text x="26" y="472" font-family="IBM Plex Sans" font-size="14" fill="#555555">16 lamps, 2 controls</text>
+<rect x="14.5" y="504.5" width="306.0" height="63.0" fill="#FFFFFF" stroke="#000" stroke-width="1"/>
+<text x="26" y="530" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000">Wall screen</text>
+<text x="26" y="552" font-family="IBM Plex Sans" font-size="14" fill="#555555">Points at the drawer</text>
+<rect x="14.5" y="584.5" width="306.0" height="63.0" fill="#FFFFFF" stroke="#000" stroke-width="1"/>
+<text x="26" y="610" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000">Air quality monitor</text>
+<text x="26" y="632" font-family="IBM Plex Sans" font-size="14" fill="#555555">Reads the studio’s air</text>
+<rect x="0.5" y="686.5" width="334.0" height="63.0" fill="#FFFFFF" stroke="#6E6E6E" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="12" y="712" font-family="IBM Plex Sans" font-size="16" font-weight="500" fill="#000">Home</text>
+<text x="12" y="734" font-family="IBM Plex Sans" font-size="14" fill="#555555">Its own tools, someday, same protocol</text>
+</svg>
