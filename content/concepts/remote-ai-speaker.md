@@ -23,7 +23,7 @@ I’m thinking of a little battery-powered speaker I could carry around the stud
 
 ## Talking Back
 
-I’d like to hold down the big orange key to talk, or say a wake word if both my hands are busy. I’m designing it around [OpenAI’s Realtime API](https://developers.openai.com/api/docs/guides/realtime/). What I hook it up to on the other end can come later.
+I’d like to hold down the big orange key to talk, or say a wake word if both my hands are busy. I’m designing it around [OpenAI’s Realtime API](https://developers.openai.com/api/docs/guides/realtime/).
 
 I’d also like to be able to interrupt it. Could the microphones pick up my voice while four little loudspeakers a few centimeters away are busily explaining where I put the soldering iron?
 
@@ -46,6 +46,12 @@ The [reSpeaker Flex microphone array](https://wiki.seeedstudio.com/respeaker_fle
 I’m imagining a white ring while the speaker waits for the wake word. As soon as I start talking, the ring would turn orange, with a brighter spot on the side facing me. The spot could fade when I stop. Perhaps two lights going around while the assistant thinks, and a shimmer in time with its voice when it speaks.
 
 The test I have in mind is to walk around the table while the speaker is talking and say “Stop.” I’m curious to see if the light turns toward me. I’m considerably more interested in whether the thing shuts up.
+
+## The Other End
+
+I’d like the speaker to be one of the ways into the studio’s [ambient computing](/research/ambient-computing/) environment, next to the [wall screen](/research/ambient-computing/wall-screen/) and the [Stream Deck](/research/ambient-computing/stream-deck/). On the other end would be either my own agent or [GPT-Live](https://openai.com/index/introducing-gpt-live-1-in-the-api/), with access to the infrastructure I’m working on now: the tools and capabilities throughout the studio, [exposed so any agent can use them](/notes/ship-the-tool-not-the-agent/).
+
+That way the speaker itself stays simple: microphones, a key, a ring of light, and four loudspeakers. Everything else lives in the infrastructure, which is where I think [the work should go](/notes/making-apps-with-ai-is-a-stepping-stone/) anyway. Depending on where I put it, the speaker might one day use the tools in other places too, like at home.
 
 ## Work Log
 
