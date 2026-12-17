@@ -85,7 +85,8 @@ async function start(root) {
   const map = createMap(lib, container, style(tokens()), {
     bounds,
     fitBoundsOptions: {padding: padding()},
-    minZoom: 1,
+    // Narrow screens need a zoom below 1 to fit the full longitude range.
+    minZoom: 0,
     maxZoom: 17,
   });
   map.getCanvas().setAttribute("aria-label", `${trace.uniquePointCount.toLocaleString("en")} undated locations from location history and geotagged photographs, with connections between recorded visits`);
