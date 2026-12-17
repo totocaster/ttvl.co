@@ -1,7 +1,6 @@
 ---
 title: "Daikyocho Home, 2021–2026"
 date: 2026-08-03
-draft: true
 description: "Two interactive 3D scans recording the Daikyocho apartment before and after its workspace moved to Kyojima."
 image: /visuals/trace-thumbs/trace_daikyocho.png
 image_alt: "A three-dimensional scan of the Daikyocho apartment as a living space in 2026"
