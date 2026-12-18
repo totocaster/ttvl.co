@@ -307,6 +307,14 @@ html.spatial-long-exposure-fullscreen-active {
   }
 }
 
+// Keep the frame on its own layer. Otherwise iOS Safari can still block
+// page scrolling over the model after the fixed fullscreen frame closes.
+@include touch-controls {
+  .model-viewer-viewport {
+    transform: translateZ(0);
+  }
+}
+
 // model-viewer: the well shows through until the model paints.
 .model-viewer-frame model-viewer {
   background: $viewer-well;

@@ -1,5 +1,5 @@
 ---
-title: "Daikyocho Home, 2021–2026"
+title: "Daikyocho Home, 2021–2027"
 date: 2026-08-03
 description: "Two interactive 3D scans recording the Daikyocho apartment before and after its workspace moved to Kyojima."
 image: /visuals/trace-thumbs/trace_daikyocho.png
@@ -42,4 +42,4 @@ Together, the scans do not document a renovation so much as a shift in function:
 
 ## Location
 
-Daikyocho is a small district in Shinjuku, close to Shinjuku Gyoen. This apartment has been my Tokyo home since February 2021.
+Daikyocho is a small district in Shinjuku, close to Shinjuku Gyoen. This apartment has been my Tokyo home since February 2021 and will be until February 8, 2027.

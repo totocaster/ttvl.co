@@ -65,9 +65,14 @@ const modelViewerFullscreen = {
   update(viewports) {
     viewports.forEach((viewport) => {
       const button = viewport.querySelector("[data-model-viewer-fullscreen]");
+      const viewer = viewport.querySelector("[data-model-viewer]");
       const isFullscreen =
         document.fullscreenElement === viewport ||
         viewport.classList.contains("is-fullscreen");
+
+      // model-viewer also checks its own touch-action attribute. With pan-y
+      // it drops drags that start vertically, even when CSS blocks scrolling.
+      viewer.setAttribute("touch-action", isFullscreen ? "none" : "pan-y");
 
       button.setAttribute(
         "aria-label",
