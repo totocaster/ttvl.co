@@ -19,36 +19,14 @@
          The pictures come from render-image.email.html and the
          flaneur-gallery and clip shortcodes' .email.html versions.
          docs/styleguide.md, Page by Page (Dispatch). */}}
+    {{- /* Keep the fallback stacks free of quotes and HTML entities. They
+         also work inline when the importer drops the web font rules. */}}
+    {{- $sans := `Helvetica, Arial, sans-serif` -}}
+    {{- $mono := `Menlo, Consolas, monospace` }}
     <style>
-      @font-face {
-        font-family: "IBM Plex Sans";
-        font-style: normal;
-        font-weight: 400;
-        src: url("{{ "fonts/plex/IBMPlexSans-Regular.woff2" | absURL }}") format("woff2");
-      }
-      @font-face {
-        font-family: "IBM Plex Sans";
-        font-style: italic;
-        font-weight: 400;
-        src: url("{{ "fonts/plex/IBMPlexSans-Italic.woff2" | absURL }}") format("woff2");
-      }
-      @font-face {
-        font-family: "IBM Plex Sans";
-        font-style: normal;
-        font-weight: 500;
-        src: url("{{ "fonts/plex/IBMPlexSans-Medium.woff2" | absURL }}") format("woff2");
-      }
-      @font-face {
-        font-family: "IBM Plex Sans";
-        font-style: normal;
-        font-weight: 600;
-        src: url("{{ "fonts/plex/IBMPlexSans-SemiBold.woff2" | absURL }}") format("woff2");
-      }
-      @font-face {
-        font-family: "IBM Plex Mono";
-        font-style: normal;
-        font-weight: 400;
-        src: url("{{ "fonts/plex/IBMPlexMono-Regular.woff2" | absURL }}") format("woff2");
+      body, table, td, .content p, .content li, .content blockquote,
+      .content h1, .content h2, .content h3, .content h4, .content h5 {
+        font-family: {{ $sans | safeCSS }};
       }
       body {
         margin: 0;
@@ -64,7 +42,6 @@
         -ms-interpolation-mode: bicubic;
       }
       .content {
-        font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
         font-size: 17px;
         line-height: 27px;
         color: #000000;
@@ -120,7 +97,7 @@
       }
       .content code,
       .content pre {
-        font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        font-family: {{ $mono | safeCSS }};
         font-size: 15px;
       }
       .content pre {
@@ -145,12 +122,60 @@
         }
       }
     </style>
+    {{- /* Web fonts are an enhancement, not the inline default. Keep them
+         in a separate block with single-word aliases. The screen query
+         leaves the system stacks in place for inliners and classic Outlook. */}}
+    <style>
+      @font-face {
+        font-family: PlexSans;
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("{{ "fonts/plex/IBMPlexSans-Regular.woff2" | absURL }}") format("woff2");
+      }
+      @font-face {
+        font-family: PlexSans;
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url("{{ "fonts/plex/IBMPlexSans-Italic.woff2" | absURL }}") format("woff2");
+      }
+      @font-face {
+        font-family: PlexSans;
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("{{ "fonts/plex/IBMPlexSans-Medium.woff2" | absURL }}") format("woff2");
+      }
+      @font-face {
+        font-family: PlexSans;
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url("{{ "fonts/plex/IBMPlexSans-SemiBold.woff2" | absURL }}") format("woff2");
+      }
+      @font-face {
+        font-family: PlexMono;
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("{{ "fonts/plex/IBMPlexMono-Regular.woff2" | absURL }}") format("woff2");
+      }
+      @media screen {
+        body, table, td, .content p, .content li, .content blockquote,
+        .content h1, .content h2, .content h3, .content h4, .content h5 {
+          font-family: PlexSans, {{ $sans | safeCSS }} !important;
+        }
+        .content .mono, .content code, .content pre {
+          font-family: PlexMono, {{ $mono | safeCSS }} !important;
+        }
+      }
+    </style>
   </head>
-  <body>
+  <body style="margin: 0; padding: 0; font-family: {{ $sans | safeCSS }};">
     {{- $site := "/" | absURL -}}
     {{- $webURL := (.OutputFormats.Get "HTML").Permalink -}}
     {{- $archive := "newsletter/" | absURL -}}
-    {{- $mono := `font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;` -}}
     {{- $content := string (partial "rss-content.html" .) -}}
     {{- /* A mail app has no page to resolve a path against: pictures and
          links take absolute URLs. */ -}}
@@ -173,17 +198,17 @@
           <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
           <table role="presentation" class="wrapper" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 600px;">
             <tr>
-              <td class="content" style="padding: 32px 24px 48px; text-align: left; font-family: &quot;IBM Plex Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 27px; color: #000000;">
+              <td class="content" style="padding: 32px 24px 48px; text-align: left; font-family: {{ $sans | safeCSS }}; font-size: 17px; line-height: 27px; color: #000000;">
                 <p style="margin: 0 0 32px; text-align: center;"><a href="{{ $archive }}"><img src="{{ "ui/flaneur_logo@3x.png" | absURL }}" width="96" height="96" alt="The Flâneur" style="display: block; width: 96px; height: 96px; margin: 0 auto; border: 0;" /></a></p>
-                <p style="margin: 0 0 8px; font-size: 14px; line-height: 20px; color: #6e6e6e;"><span style="{{ $mono | safeCSS }}">{{ .Date.Format "2006-01-02" }}</span> · <span style="{{ $mono | safeCSS }}">{{ .File.BaseFileName }}</span><span style="padding-left: 12px;"><a href="{{ $archive }}" style="color: #6e6e6e; font-weight: 400; text-decoration: none;">The Flâneur</a> · Dispatch</span></p>
-                <h1 style="margin: 0 0 {{ if .Params.description }}8px{{ else }}32px{{ end }}; font-size: 26px; line-height: 34px; font-weight: 400;">{{ .Title }}</h1>
+                <p style="margin: 0 0 8px; font-size: 14px; line-height: 20px; color: #6e6e6e;"><span class="mono" style="font-family: {{ $mono | safeCSS }};">{{ .Date.Format "2006-01-02" }}</span> · <span class="mono" style="font-family: {{ $mono | safeCSS }};">{{ .File.BaseFileName }}</span><span style="padding-left: 12px;"><a href="{{ $archive }}" style="color: #6e6e6e; font-weight: 400; text-decoration: none;">The Flâneur</a> · Dispatch</span></p>
+                <h1 style="font-family: {{ $sans | safeCSS }}; margin: 0 0 {{ if .Params.description }}8px{{ else }}32px{{ end }}; font-size: 26px; line-height: 34px; font-weight: 400;">{{ .Title }}</h1>
                 {{- with .Params.description }}
                 <p style="margin: 0 0 32px; color: #555555;">{{ . }}</p>
                 {{- end }}
                 {{ $content | safeHTML }}
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; margin-top: 56px; border-top: 1px solid #f2f2f2;">
                   <tr>
-                    <td style="padding-top: 16px; font-size: 14px; line-height: 20px; color: #6e6e6e;">
+                    <td style="font-family: {{ $sans | safeCSS }}; padding-top: 16px; font-size: 14px; line-height: 20px; color: #6e6e6e;">
                       <p style="margin: 0 0 4px; font-size: 14px; line-height: 20px; color: #6e6e6e;">You’re getting this email because you signed up for The Flâneur by Toto Tvalavadze. A newsletter about my work, photography, books, making, and walking.</p>
                       <p style="margin: 0; font-size: 14px; line-height: 20px; color: #6e6e6e;"><a href="{{ $webURL }}" style="color: #6e6e6e; font-weight: 400;">Read it on my website</a> · <a href="{{ $archive }}" style="color: #6e6e6e; font-weight: 400;">Archive</a> · <unsubscribe style="color: #6e6e6e; font-weight: 400;">Unsubscribe</unsubscribe></p>
                     </td>

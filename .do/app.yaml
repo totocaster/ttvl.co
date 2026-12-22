@@ -5,6 +5,19 @@ features:
   - buildpack-stack=ubuntu-22
 ingress:
   rules:
+    # Campaign Monitor and mail clients load these public fonts from other origins.
+    - component:
+        name: ttvlco
+        preserve_path_prefix: true
+      match:
+        path:
+          prefix: /fonts/plex
+      cors:
+        allow_origins:
+          - exact: "*"
+        allow_methods:
+          - GET
+          - HEAD
     - component:
         name: ttvlco
       match:
